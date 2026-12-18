@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin: approvals and reports — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #fef9ef;
+      color: #1d1c16;
+      font-family: "Public Sans", sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- Left Rail Navigation (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 border-r border-outline-variant bg-surface-container-low sticky top-0">
+<div>
+<!-- Header -->
+<div class="px-space-sm py-space-md mb-space-md border-b border-outline-variant">
+<h2 class="text-headline-md font-headline-md text-primary">Donation Needs Board</h2>
+<p class="text-label-md font-label-md text-on-surface-variant mt-space-xs">Organization Portal</p>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span>Needs</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donations</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-primary font-label-lg text-label-lg bg-primary-fixed hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Admin Context -->
+<div class="px-space-sm py-space-sm border-t border-outline-variant">
+<p class="text-label-sm font-label-sm text-on-surface-variant">Signed in as Admin</p>
+<p class="text-body-md font-body-md text-on-surface truncate">admin@needsboard.pk</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 px-space-md sm:px-space-lg lg:px-space-xl py-space-lg">
+<div class="max-w-[1120px] mx-auto">
+<!-- Page Header -->
+<header class="mb-space-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Admin: approvals and reports</h1>
+</header>
+<!-- Tabs -->
+<div aria-label="Admin queues" class="flex flex-wrap items-center gap-space-sm mb-space-lg" role="tablist">
+<button aria-controls="panel-pending" aria-selected="true" class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-on-surface bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors duration-150" id="tab-pending" onclick="switchTab('pending')" role="tab">
+          Pending organizations (3)
+        </button>
+<button aria-controls="panel-reports" aria-selected="false" class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" id="tab-reports" onclick="switchTab('reports')" role="tab">
+          Open reports (2)
+        </button>
+</div>
+<!-- Panel: Pending organizations (3) -->
+<section aria-labelledby="tab-pending" class="flex flex-col gap-space-md" id="panel-pending" role="tabpanel">
+<!-- Row 1 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Al-Noor Welfare Trust</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Not verified
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs text-body-md font-body-md text-on-surface-variant">
+<span>Karachi</span>
+<span aria-hidden="true">·</span>
+<span>0300 1234567</span>
+<span aria-hidden="true">·</span>
+<span>contact@alnoor.org.pk</span>
+<span aria-hidden="true">·</span>
+<span>Applied 14 Dec</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="min-h-[44px] px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150" type="button">
+              Approve
+            </button>
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" onclick="openRejectModal('Al-Noor Welfare Trust')" type="button">
+              Reject with a reason
+            </button>
+</div>
+</article>
+<!-- Row 2 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Hamdard Shelter</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Not verified
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs text-body-md font-body-md text-on-surface-variant">
+<span>Lahore</span>
+<span aria-hidden="true">·</span>
+<span>0321 9876543</span>
+<span aria-hidden="true">·</span>
+<span>info@hamdard.org.pk</span>
+<span aria-hidden="true">·</span>
+<span>Applied 15 Dec</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="min-h-[44px] px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150" type="button">
+              Approve
+            </button>
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" onclick="openRejectModal('Hamdard Shelter')" type="button">
+              Reject with a reason
+            </button>
+</div>
+</article>
+<!-- Row 3 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bait-ul-Sukoon</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Not verified
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs text-body-md font-body-md text-on-surface-variant">
+<span>Karachi</span>
+<span aria-hidden="true">·</span>
+<span>0333 4567890</span>
+<span aria-hidden="true">·</span>
+<span>help@baitulsukoon.org</span>
+<span aria-hidden="true">·</span>
+<span>Applied 16 Dec</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="min-h-[44px] px-space-md rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150" type="button">
+              Approve
+            </button>
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" onclick="openRejectModal('Bait-ul-Sukoon')" type="button">
+              Reject with a reason
+            </button>
+</div>
+</article>
+</section>
+<!-- Panel: Open reports (2) -->
+<section aria-labelledby="tab-reports" class="hidden flex-col gap-space-md" id="panel-reports" role="tabpanel">
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Edhi Community Kitchen</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Not verified
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              Reported for duplicate listing of 500kg flour · Reported 16 Dec
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" type="button">
+              Dismiss report
+            </button>
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-error font-label-lg text-label-lg hover:bg-error-container transition-colors duration-150" type="button">
+              Remove listing
+            </button>
+</div>
+</article>
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Sahara Relief Camp</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Not verified
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              Reported for unreachable phone number · Reported 15 Dec
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" type="button">
+              Dismiss report
+            </button>
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-error font-label-lg text-label-lg hover:bg-error-container transition-colors duration-150" type="button">
+              Remove listing
+            </button>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- Rejection Reason Dialog (Hidden by default) -->
+<div aria-labelledby="reject-modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-space-md" id="reject-modal" role="dialog">
+<div class="bg-surface border-[1.5px] border-outline-variant rounded-xl max-w-md w-full p-space-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs" id="reject-modal-title">Reject organization</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mb-space-md" id="reject-modal-org"></p>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="reject-reason">Reason for rejection</label>
+<textarea class="w-full rounded-xl border-[1.5px] border-outline-variant bg-surface p-space-sm text-body-md font-body-md text-on-surface focus:outline-none focus:border-on-surface mb-space-md" id="reject-reason" placeholder="e.g., Missing registration document or unreachable contact number." rows="3"></textarea>
+<div class="flex justify-end gap-space-sm">
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container" onclick="closeRejectModal()" type="button">
+          Cancel
+        </button>
+<button class="min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline bg-surface text-error font-label-lg text-label-lg hover:bg-error-container" onclick="closeRejectModal()" type="button">
+          Confirm rejection
+        </button>
+</div>
+</div>
+</div>
+<script>
+    function switchTab(tab) {
+      const pendingTab = document.getElementById('tab-pending');
+      const reportsTab = document.getElementById('tab-reports');
+      const pendingPanel = document.getElementById('panel-pending');
+      const reportsPanel = document.getElementById('panel-reports');
+
+      if (tab === 'pending') {
+        pendingTab.setAttribute('aria-selected', 'true');
+        pendingTab.className = 'min-h-[44px] px-space-md rounded-xl border-[1.5px] border-on-surface bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors duration-150';
+        reportsTab.setAttribute('aria-selected', 'false');
+        reportsTab.className = 'min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150';
+        pendingPanel.classList.remove('hidden');
+        pendingPanel.classList.add('flex');
+        reportsPanel.classList.add('hidden');
+        reportsPanel.classList.remove('flex');
+      } else {
+        reportsTab.setAttribute('aria-selected', 'true');
+        reportsTab.className = 'min-h-[44px] px-space-md rounded-xl border-[1.5px] border-on-surface bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors duration-150';
+        pendingTab.setAttribute('aria-selected', 'false');
+        pendingTab.className = 'min-h-[44px] px-space-md rounded-xl border-[1.5px] border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150';
+        reportsPanel.classList.remove('hidden');
+        reportsPanel.classList.add('flex');
+        pendingPanel.classList.add('hidden');
+        pendingPanel.classList.remove('flex');
+      }
+    }
+
+    function openRejectModal(orgName) {
+      document.getElementById('reject-modal-org').textContent = orgName;
+      document.getElementById('reject-modal').classList.remove('hidden');
+    }
+
+    function closeRejectModal() {
+      document.getElementById('reject-modal').classList.add('hidden');
+    }
+  </script>
+</body></html>

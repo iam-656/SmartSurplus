@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pledge — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Desktop Left Rail Navigation (SideNavBar) -->
+<aside aria-label="Primary navigation" class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 sticky top-0 border-r border-outline-variant bg-surface-container-low shadow-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high border-[1.5px] border-outline-variant flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-primary">volunteer_activism</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-on-surface leading-tight">Donation Needs Board</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pakistan Community</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Donor sections" class="flex flex-col gap-1">
+<a aria-current="page" class="text-primary font-label-lg text-label-lg border-l-2 border-primary pl-3 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-r-lg" href="#donate">
+<span aria-hidden="true" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span>Donate</span>
+</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-r-lg" href="#status">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span>
+<span>Status</span>
+</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-r-lg" href="#profile">
+<span aria-hidden="true" class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Organizer / Action Area -->
+<div class="flex flex-col gap-space-sm pt-space-md border-t border-outline-variant">
+<a class="min-h-[44px] px-4 rounded-xl bg-surface border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container transition-colors duration-150" href="#post-need">
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant">add_circle</span>
+<span>Post Need</span>
+</a>
+</div>
+</aside>
+<!-- Mobile Top Navigation Bar -->
+<header class="md:hidden bg-surface border-b border-outline-variant shadow-none sticky top-0 z-20">
+<div class="flex justify-between items-center w-full px-space-md min-h-[64px]">
+<div class="font-headline-md text-headline-md text-on-surface">Donation Needs Board</div>
+<nav aria-label="Mobile navigation" class="flex items-center gap-1">
+<a aria-current="page" class="text-primary font-label-lg text-label-lg border-b-2 border-primary px-2 min-h-[44px] flex items-center" href="#donate">Donate</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg px-2 min-h-[44px] flex items-center" href="#status">Status</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg px-2 min-h-[44px] flex items-center" href="#profile">Profile</a>
+</nav>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-space-md sm:px-space-lg lg:px-space-xl py-space-lg md:py-space-xl">
+<!-- Breadcrumb & Step Indicator -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+<nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-on-surface underline-offset-4 hover:underline min-h-[44px] inline-flex items-center" href="#donate">Donate</a>
+<span aria-hidden="true">/</span>
+<a class="hover:text-on-surface underline-offset-4 hover:underline min-h-[44px] inline-flex items-center" href="#winter-blankets">Winter blankets</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page" class="text-on-surface font-label-lg text-label-lg">Pledge</span>
+</nav>
+<div class="inline-flex items-center px-3 min-h-[32px] rounded bg-surface-container-high border-[1.5px] border-outline-variant font-label-md text-label-md text-on-surface">
+        Step 1 of 2
+      </div>
+</div>
+<!-- Page Heading -->
+<div class="mb-space-lg max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">
+        Add a photo of what you are pledging
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Take or choose a clear photo of the item. We will suggest the item name and details for you to review in the next step.
+      </p>
+</div>
+<!-- Main Two-Column Editorial Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left / Primary Column: Photo Box & Actions -->
+<section aria-labelledby="photo-upload-heading" class="lg:col-span-7 bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-md sm:p-space-lg shadow-none">
+<h2 class="sr-only" id="photo-upload-heading">Photo upload</h2>
+<!-- AI Privacy Notice Banner (shown before first upload) -->
+<div class="mb-space-md p-space-md rounded-xl bg-tertiary-fixed border-[1.5px] border-outline-variant flex items-start gap-3" id="ai-notice">
+<span aria-hidden="true" class="material-symbols-outlined text-on-tertiary-fixed-variant shrink-0 mt-0.5">info</span>
+<p class="font-body-md text-body-md text-on-tertiary-fixed">
+            Photos are sent to a third-party AI service. Free models may keep prompts. Upload sample or non-personal photos only.
+          </p>
+</div>
+<!-- Photo Drop / Preview Box -->
+<div class="border-[1.5px] border-dashed border-outline rounded-xl bg-surface p-space-lg flex flex-col items-center justify-center text-center min-h-[280px] transition-colors duration-150" id="photo-box">
+<!-- Empty State -->
+<div class="flex flex-col items-center gap-space-md max-w-sm" id="empty-state">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high border-[1.5px] border-outline-variant flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant">add_a_photo</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface mb-1">No photo selected yet</p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Place the item on a plain surface in good light.
+              </p>
+</div>
+<!-- Two Secondary Action Buttons -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-space-sm w-full pt-1">
+<button class="min-h-[44px] px-4 rounded-xl bg-surface border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:bg-surface-container transition-colors duration-150" id="btn-take-photo" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">photo_camera</span>
+<span>Take a photo</span>
+</button>
+<button class="min-h-[44px] px-4 rounded-xl bg-surface border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:bg-surface-container transition-colors duration-150" id="btn-choose-gallery" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">photo_library</span>
+<span>Choose from gallery</span>
+</button>
+</div>
+</div>
+<!-- Preview State (hidden by default) -->
+<div class="hidden w-full flex-col items-center gap-space-md" id="preview-state">
+<div class="w-full max-w-md overflow-hidden rounded-xl border-[1.5px] border-outline-variant bg-surface-container">
+<img alt="Selected donation item preview" class="w-full h-60 object-cover block" data-alt="A neatly folded stack of thick woollen winter blankets in warm earth tones resting on a plain woven mat in soft natural daylight, photographed straight-on for a community donation notice board in Pakistan, crisp editorial paper-and-ink aesthetic." id="preview-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCTXq-P0uBpYi7P8Q41Qm7QeFwk9jyMiPxZJlSFd5ZeZXQPVR-Y1rUEcVWhSKEIBJ0VvjXdaRd_o0p8O7I0hmGpOXEvy7ijY4QxDcfjgNPvrKwqPAMaXmiIAMTHRcBg429mVtCCn_WmntbbuhL0V61pFwKBcGt46C_1CgyMZVWk1ypGoEaaroPUrNgdM95cIAL4lla9U1wfXM08cSz2ekwnOCHsAKmcciGQVp8Ilc"/>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm w-full max-w-md">
+<span class="font-label-md text-label-md text-on-surface-variant truncate" id="file-name">blanket-sample.jpg</span>
+<button class="min-h-[44px] px-3 rounded-xl bg-surface border-[1.5px] border-outline-variant text-error font-label-md text-label-md inline-flex items-center gap-1.5 hover:bg-error-container transition-colors duration-150" id="btn-remove-photo" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">delete</span>
+<span>Remove photo</span>
+</button>
+</div>
+</div>
+<input accept="image/jpeg,image/png,image/webp" class="sr-only" id="file-input" type="file"/>
+</div>
+<!-- Helper Text -->
+<p class="mt-space-sm font-label-md text-label-md text-on-surface-variant">
+          Only JPEG, PNG or WebP files up to 10 MB.
+        </p>
+<!-- Primary Action & Manual Entry Link -->
+<div class="mt-space-lg pt-space-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<button class="min-h-[44px] px-6 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-150" id="btn-use-photo" type="button">
+<span>Use this photo</span>
+<span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+</button>
+<a class="min-h-[44px] px-2 inline-flex items-center justify-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline underline-offset-4" href="#manual-entry">
+            Enter details yourself
+          </a>
+</div>
+</section>
+<!-- Right / Context Column: Need Summary Card -->
+<aside aria-labelledby="need-summary-heading" class="lg:col-span-5 bg-surface-container border-[1.5px] border-outline-variant rounded-xl p-space-md sm:p-space-lg shadow-none">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-container-high border-[1.5px] border-outline-variant font-label-sm text-label-sm text-on-surface">
+            Urgent need
+          </span>
+<span class="font-label-md text-label-md text-on-surface-variant">Lahore · Gulberg III</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1" id="need-summary-heading">
+          Winter blankets
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+          Requested by Al-Khidmat Community Center for families in temporary shelters.
+        </p>
+<!-- Segmented Progress Bar -->
+<div class="mb-space-sm">
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface mb-1.5">
+<span>32 of 50 pledged or received</span>
+<span>18 needed</span>
+</div>
+<div aria-label="32 of 50 winter blankets received or promised" aria-valuemax="50" aria-valuemin="0" aria-valuenow="32" class="w-full h-3 rounded bg-surface-container-highest border-[1.5px] border-outline-variant overflow-hidden flex" role="progressbar">
+<div class="bg-secondary h-full" style="width: 44%;" title="22 received"></div>
+<div class="bg-tertiary-fixed-dim h-full" style="width: 20%;" title="10 promised"></div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary inline-block"></span>
+              22 received
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary-fixed-dim inline-block"></span>
+              10 promised
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-container-highest border border-outline-variant inline-block"></span>
+              18 remaining
+            </span>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t border-outline-variant flex flex-col gap-1 font-label-md text-label-md text-on-surface-variant">
+<div>Drop-off deadline: <span class="text-on-surface">Thu, 14 Nov · 5:00 PM</span></div>
+<div>Condition: <span class="text-on-surface">Clean, new or gently used</span></div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    (function () {
+      const fileInput = document.getElementById('file-input');
+      const btnTakePhoto = document.getElementById('btn-take-photo');
+      const btnChooseGallery = document.getElementById('btn-choose-gallery');
+      const btnRemovePhoto = document.getElementById('btn-remove-photo');
+      const emptyState = document.getElementById('empty-state');
+      const previewState = document.getElementById('preview-state');
+      const previewImg = document.getElementById('preview-img');
+      const fileNameEl = document.getElementById('file-name');
+      const aiNotice = document.getElementById('ai-notice');
+
+      function showPreview(src, name) {
+        if (src) {
+          previewImg.src = src;
+        }
+        fileNameEl.textContent = name || 'selected-photo.jpg';
+        emptyState.classList.add('hidden');
+        previewState.classList.remove('hidden');
+        previewState.classList.add('flex');
+        aiNotice.classList.add('hidden');
+      }
+
+      function resetPreview() {
+        fileInput.value = '';
+        previewState.classList.add('hidden');
+        previewState.classList.remove('flex');
+        emptyState.classList.remove('hidden');
+        aiNotice.classList.remove('hidden');
+      }
+
+      btnTakePhoto.addEventListener('click', function () {
+        fileInput.setAttribute('capture', 'environment');
+        fileInput.click();
+      });
+
+      btnChooseGallery.addEventListener('click', function () {
+        fileInput.removeAttribute('capture');
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          showPreview(ev.target.result, file.name);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnRemovePhoto.addEventListener('click', resetPreview);
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,35 @@
+# Fails a PR that changes protected (acceptance) test files unless a human adds the label "tests-approved".
+# Adjust PROTECTED paths to match paths.acceptance in test-spec.md.
+name: protect-tests
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check protected test paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PROTECTED: "tests/acceptance e2e"
+        run: |
+          changed=""
+          for p in $PROTECTED; do
+            changed="$changed$(git diff --name-only "$BASE_SHA"...HEAD -- "$p")"$'\n'
+          done
+          changed="$(echo "$changed" | sed '/^$/d')"
+          if [ -n "$changed" ]; then
+            echo "Protected test files changed:"; echo "$changed"
+            case ",$LABELS," in
+              *",tests-approved,"*) echo "Label tests-approved present: allowed." ;;
+              *) echo "::error::Acceptance tests changed without the 'tests-approved' label. A human must review."; exit 1 ;;
+            esac
+          else
+            echo "No protected test changes."
+          fi

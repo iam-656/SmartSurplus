@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donate — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#3d6b5e",
+            "on-primary-container": "#ffe8e2",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#58423d",
+            "secondary-fixed": "#bceddc",
+            "secondary-container": "#b9ead9",
+            "surface-container-highest": "#e7e2d8",
+            "tertiary-fixed-dim": "#fbbb50",
+            "tertiary-container": "#906200",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "outline": "#8b716b",
+            "on-secondary-fixed-variant": "#204f42",
+            "background": "#fef9ef",
+            "on-primary-fixed-variant": "#86220a",
+            "primary-container": "#b8452b",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#ffeacf",
+            "surface": "#fef9ef",
+            "on-tertiary-fixed-variant": "#614000",
+            "on-primary-fixed": "#3d0600",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-primary": "#ffffff",
+            "primary": "#972d16",
+            "inverse-surface": "#32302a",
+            "surface-variant": "#e7e2d8",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-primary": "#ffb4a3",
+            "inverse-on-surface": "#f5f0e6",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#a73920",
+            "surface-container-low": "#f8f3e9",
+            "secondary-fixed-dim": "#a0d1c0",
+            "on-surface": "#1d1c16",
+            "tertiary-fixed": "#ffddaf",
+            "tertiary": "#714c00",
+            "on-secondary-fixed": "#002019",
+            "secondary": "#396759",
+            "on-background": "#1d1c16",
+            "surface-container": "#f2ede3",
+            "surface-bright": "#fef9ef",
+            "outline-variant": "#dfc0b9",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-fixed": "#281800",
+            "surface-dim": "#dedad0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "label-lg": ["Public Sans"],
+            "body-lg": ["Public Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .hatch-saffron {
+      background-color: #fbbb50;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #fbbb50,
+        #fbbb50 4px,
+        #906200 4px,
+        #906200 6px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased">
+<div class="flex min-h-screen w-full max-w-[1280px] mx-auto">
+<!-- Left Rail Navigation (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 p-space-md shrink-0 border-r border-outline-variant bg-surface-container-low shadow-none rounded-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface leading-tight">Donation Needs Board</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pakistan Community</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary" class="flex flex-col gap-1">
+<a class="text-primary font-label-lg text-label-lg border-l-2 border-primary pl-3 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism" data-weight="fill" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span>Donate</span>
+</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span>Status</span>
+</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA -->
+<div class="pt-space-md">
+<button class="w-full min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary transition-colors duration-150" type="button">
+          Post Need
+        </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 bg-surface">
+<div class="max-w-[1120px] mx-auto px-space-md sm:px-space-lg lg:px-space-xl py-space-xl">
+<!-- Page Heading -->
+<header class="mb-space-lg">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-space-md">Donate</h1>
+<div class="inline-flex items-center px-space-md py-space-sm bg-surface-container border-[1.5px] border-outline-variant rounded-xl text-on-surface font-body-md text-body-md">
+            Demo data: sample organizations
+          </div>
+</header>
+<!-- Filter & Sort Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div aria-label="Filter needs" class="flex flex-wrap items-center gap-space-sm" role="group">
+<button class="filter-chip min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl border-[1.5px] border-primary-container transition-colors duration-150" type="button">
+              All items
+            </button>
+<button class="filter-chip min-h-[44px] px-space-md bg-surface text-on-surface font-label-lg text-label-lg rounded-xl border-[1.5px] border-outline-variant hover:bg-surface-container transition-colors duration-150" type="button">
+              Within 10 km
+            </button>
+<button class="filter-chip min-h-[44px] px-space-md bg-surface text-on-surface font-label-lg text-label-lg rounded-xl border-[1.5px] border-outline-variant hover:bg-surface-container transition-colors duration-150" type="button">
+              Due this week
+            </button>
+</div>
+<div>
+<button class="min-h-[44px] px-space-md bg-surface text-on-surface font-label-lg text-label-lg rounded-xl border-[1.5px] border-outline-variant hover:bg-surface-container transition-colors duration-150 inline-flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="sort">sort</span>
+<span>Sort: nearest</span>
+</button>
+</div>
+</div>
+<!-- Three-Column Grid of Six Need Cards -->
+<section aria-label="Donation needs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 1 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between shadow-none">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-surface">Al-Noor Welfare Trust</span>
+<span class="px-1.5 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded text-on-surface-variant bg-surface">Not verified</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-space-md">Karachi 3.2 km</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">Winter blankets</h2>
+<!-- Ledger -->
+<div class="grid grid-cols-3 gap-2 mb-space-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Received</div>
+<div class="font-stat-number text-stat-number text-on-surface">12</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Promised</div>
+<div class="font-stat-number text-stat-number text-on-surface">20</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Still needed</div>
+<div class="font-stat-number text-stat-number text-on-surface">18</div>
+</div>
+</div>
+<!-- Segmented Progress Bar (12 / 20 / 18 of 50) -->
+<div aria-valuemax="50" aria-valuemin="0" aria-valuenow="32" class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container overflow-hidden flex mb-space-md" role="progressbar">
+<div class="bg-secondary h-full" style="width: 24%;"></div>
+<div class="hatch-saffron h-full" style="width: 40%;"></div>
+<div class="bg-surface-container h-full" style="width: 36%;"></div>
+</div>
+<!-- Details -->
+<div class="space-y-1 font-body-md text-body-md text-on-surface-variant mb-space-lg">
+<div>of 50 needed</div>
+<div>Needed by Fri 19 Dec</div>
+<div class="text-on-surface">Clean, used is fine</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary transition-colors duration-150" type="button">
+              Pledge items
+            </button>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between shadow-none">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-surface">Hamdard Shelter</span>
+<span class="px-1.5 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded text-on-surface-variant bg-surface">Not verified</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-space-md">Karachi 5.8 km</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">Children's sweaters</h2>
+<!-- Ledger -->
+<div class="grid grid-cols-3 gap-2 mb-space-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Received</div>
+<div class="font-stat-number text-stat-number text-on-surface">0</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Promised</div>
+<div class="font-stat-number text-stat-number text-on-surface">8</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Still needed</div>
+<div class="font-stat-number text-stat-number text-on-surface">22</div>
+</div>
+</div>
+<!-- Segmented Progress Bar (0 / 8 / 22 of 30) -->
+<div aria-valuemax="30" aria-valuemin="0" aria-valuenow="8" class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container overflow-hidden flex mb-space-md" role="progressbar">
+<div class="bg-secondary h-full" style="width: 0%;"></div>
+<div class="hatch-saffron h-full" style="width: 26.67%;"></div>
+<div class="bg-surface-container h-full" style="width: 73.33%;"></div>
+</div>
+<!-- Details -->
+<div class="space-y-1 font-body-md text-body-md text-on-surface-variant mb-space-lg">
+<div>of 30 needed</div>
+<div>Needed by Wed 24 Dec</div>
+<div class="text-on-surface">Good condition or better</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary transition-colors duration-150" type="button">
+              Pledge items
+            </button>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between shadow-none">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-surface">Bait-ul-Sukoon</span>
+<span class="px-1.5 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded text-on-surface-variant bg-surface">Not verified</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-space-md">Karachi 7.1 km</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">Wool socks</h2>
+<!-- Ledger -->
+<div class="grid grid-cols-3 gap-2 mb-space-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Received</div>
+<div class="font-stat-number text-stat-number text-on-surface">25</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Promised</div>
+<div class="font-stat-number text-stat-number text-on-surface">5</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Still needed</div>
+<div class="font-stat-number text-stat-number text-on-surface">10</div>
+</div>
+</div>
+<!-- Segmented Progress Bar (25 / 5 / 10 of 40) -->
+<div aria-valuemax="40" aria-valuemin="0" aria-valuenow="30" class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container overflow-hidden flex mb-space-md" role="progressbar">
+<div class="bg-secondary h-full" style="width: 62.5%;"></div>
+<div class="hatch-saffron h-full" style="width: 12.5%;"></div>
+<div class="bg-surface-container h-full" style="width: 25%;"></div>
+</div>
+<!-- Details -->
+<div class="space-y-1 font-body-md text-body-md text-on-surface-variant mb-space-lg">
+<div>of 40 needed</div>
+<div>Needed by Sun 21 Dec</div>
+<div class="text-on-surface">Any condition</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary transition-colors duration-150" type="button">
+              Pledge items
+            </button>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between shadow-none">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-surface">Roshni Care Home</span>
+<span class="px-1.5 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded text-on-surface-variant bg-surface">Not verified</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-space-md">Karachi 9.4 km</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">Adult jackets</h2>
+<!-- Ledger -->
+<div class="grid grid-cols-3 gap-2 mb-space-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Received</div>
+<div class="font-stat-number text-stat-number text-on-surface">3</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Promised</div>
+<div class="font-stat-number text-stat-number text-on-surface">12</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Still needed</div>
+<div class="font-stat-number text-stat-number text-on-surface">15</div>
+</div>
+</div>
+<!-- Segmented Progress Bar (3 / 12 / 15 of 30) -->
+<div aria-valuemax="30" aria-valuemin="0" aria-valuenow="15" class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container overflow-hidden flex mb-space-md" role="progressbar">
+<div class="bg-secondary h-full" style="width: 10%;"></div>
+<div class="hatch-saffron h-full" style="width: 40%;"></div>
+<div class="bg-surface-container h-full" style="width: 50%;"></div>
+</div>
+<!-- Details -->
+<div class="space-y-1 font-body-md text-body-md text-on-surface-variant mb-space-lg">
+<div>of 30 needed</div>
+<div>Needed by Tue 23 Dec</div>
+<div class="text-on-surface">Good condition or better</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary transition-colors duration-150" type="button">
+              Pledge items
+            </button>
+</article>
+<!-- Card 5 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between shadow-none">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-surface">Al-Noor Welfare Trust</span>
+<span class="px-1.5 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded text-on-surface-variant bg-surface">Not verified</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-space-md">Karachi 3.2 km</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">Cooking pots</h2>
+<!-- Ledger -->
+<div class="grid grid-cols-3 gap-2 mb-space-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Received</div>
+<div class="font-stat-number text-stat-number text-on-surface">40</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Promised</div>
+<div class="font-stat-number text-stat-number text-on-surface">10</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Still needed</div>
+<div class="font-stat-number text-stat-number text-on-surface">0</div>
+</div>
+</div>
+<!-- Segmented Progress Bar (40 / 10 / 0 of 50) -->
+<div aria-valuemax="50" aria-valuemin="0" aria-valuenow="50" class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container overflow-hidden flex mb-space-md" role="progressbar">
+<div class="bg-secondary h-full" style="width: 80%;"></div>
+<div class="hatch-saffron h-full" style="width: 20%;"></div>
+<div class="bg-surface-container h-full" style="width: 0%;"></div>
+</div>
+<!-- Details -->
+<div class="space-y-1 font-body-md text-body-md text-on-surface-variant mb-space-lg">
+<div>of 50 needed</div>
+<div>Needed by Mon 22 Dec</div>
+<div class="pt-1">
+<span class="inline-block px-2 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded bg-secondary-container text-on-secondary-fixed-variant">
+                    Fully pledged
+                  </span>
+</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-space-md bg-surface-container text-on-surface-variant font-label-lg text-label-lg rounded-xl border-[1.5px] border-outline-variant cursor-not-allowed" disabled="" type="button">
+              Pledge items
+            </button>
+</article>
+<!-- Card 6 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between shadow-none">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-md text-label-md text-on-surface">Hamdard Shelter</span>
+<span class="px-1.5 py-0.5 text-label-sm font-label-sm border-[1.5px] border-outline-variant rounded text-on-surface-variant bg-surface">Not verified</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-space-md">Karachi 5.8 km</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-md">School bags</h2>
+<!-- Ledger -->
+<div class="grid grid-cols-3 gap-2 mb-space-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Received</div>
+<div class="font-stat-number text-stat-number text-on-surface">6</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Promised</div>
+<div class="font-stat-number text-stat-number text-on-surface">4</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Still needed</div>
+<div class="font-stat-number text-stat-number text-on-surface">20</div>
+</div>
+</div>
+<!-- Segmented Progress Bar (6 / 4 / 20 of 30) -->
+<div aria-valuemax="30" aria-valuemin="0" aria-valuenow="10" class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container overflow-hidden flex mb-space-md" role="progressbar">
+<div class="bg-secondary h-full" style="width: 20%;"></div>
+<div class="hatch-saffron h-full" style="width: 13.33%;"></div>
+<div class="bg-surface-container h-full" style="width: 66.67%;"></div>
+</div>
+<!-- Details -->
+<div class="space-y-1 font-body-md text-body-md text-on-surface-variant mb-space-lg">
+<div>of 30 needed</div>
+<div>Needed by Thu 25 Dec</div>
+<div class="text-on-surface">New or good condition</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary transition-colors duration-150" type="button">
+              Pledge items
+            </button>
+</article>
+</section>
+</div>
+</main>
+</div>
+<script>
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach((c) => {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container');
+          c.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-surface', 'text-on-surface', 'border-outline-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container');
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,13 @@
+# Add these lines to .git/info/exclude (local, never published) or .gitignore.
+# .git/info/exclude is preferred: the ignore rules themselves stay private.
+# Run on every new clone, because .git/info/exclude is not shared.
+.project/
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+.env
+.env.*
+!.env.example
+
+# Public wireframe screenshots are allowed: docs/screenshots/ is NOT ignored.

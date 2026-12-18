@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Organization profile — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+<!-- Left Rail Navigation (Desktop) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 sticky top-0 border-r border-outline-variant bg-surface-container-low">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-start gap-space-sm px-space-sm pt-space-xs">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest border-[1.5px] border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md text-primary leading-tight">Donation Needs Board</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Organization Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Organization navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-md min-h-[44px] text-on-surface-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="campaign">campaign</span>
+<span>Needs</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md min-h-[44px] text-on-surface-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donations</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm px-space-md min-h-[44px] text-primary font-label-lg text-label-lg bg-primary-fixed rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Organization Status Footer -->
+<div class="px-space-sm py-space-sm border-t border-outline-variant">
+<p class="text-label-sm font-label-sm text-on-surface-variant">Al-Noor Welfare Trust</p>
+<p class="text-label-sm font-label-sm text-tertiary mt-0.5">Pending approval</p>
+</div>
+</aside>
+<!-- Mobile Top Bar -->
+<header class="md:hidden flex items-center justify-between px-space-md py-space-sm bg-surface-container-low border-b border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-headline-sm text-headline-sm text-primary">Donation Needs Board</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Profile</span>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-space-md py-space-lg md:px-space-xl md:py-space-xl">
+<div class="max-w-[1120px] mx-auto flex flex-col gap-space-lg">
+<!-- Top Approval Notice (Saffron outline) -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl border-[1.5px] border-tertiary-container bg-tertiary-fixed/40 text-on-surface" role="status">
+<span class="material-symbols-outlined text-tertiary shrink-0 mt-0.5" data-icon="info">info</span>
+<p class="font-body-md text-body-md text-on-surface">
+            Waiting for approval. Donors cannot see your needs until an admin approves this organization.
+          </p>
+</div>
+<!-- Page Header -->
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Organization profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Manage your organization's public contact details, pickup location, and accepted donation categories.
+          </p>
+</div>
+<!-- Profile Form Card -->
+<form class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg" id="org-profile-form" onsubmit="handleSaveProfile(event)">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column: Core Details -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Organization Name -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="org-name">Organization name</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface" id="org-name" name="org_name" required="" type="text" value="Al-Noor Welfare Trust"/>
+</div>
+<!-- City & Phone Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="org-city">City</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface" id="org-city" name="city" required="" type="text" value="Karachi"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="org-phone">Phone</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface" id="org-phone" name="phone" required="" type="tel" value="0300 1234567"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="org-email">Email</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface" id="org-email" name="email" required="" type="email" value="contact@alnoor.org.pk"/>
+</div>
+<!-- Address -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="org-address">Address</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface" id="org-address" name="address" required="" type="text" value="Plot 14, Block B, Gulshan-e-Iqbal"/>
+</div>
+</div>
+<!-- Right Column: Map Pin -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface">Map pin</span>
+<div class="relative w-full h-64 lg:h-full min-h-[240px] rounded-xl border-[1.5px] border-outline-variant overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist flat street map of Gulshan-e-Iqbal in Karachi, Pakistan, rendered in warm paper cream, soft wool beige, and muted slate grey lines. The editorial cartography style features clear neighborhood blocks and arterial roads with no drop shadows or glossy effects, matching a warm community notice board aesthetic." data-location="Karachi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0klqzio__ab3QBoVE1QyMCLZfRAPdm8D3VtozVCJ2mh8jGYHblxno3KNDgwGEBM4ZPiltnQLQQyopowTNd7c_ucjy0nS6u9g0ve6DtXANjGr5XhV4WCwN7tl-ruWAxcMquZ8baX2DevxsI3LmjCSQoAFUo_BCpHnplX_nSxqhdD-0LatuS9Me6_fEPadR1Ldj_UiIhZH1wXyj8jbD1HQMYvixkkcTjiguoh_Egw8"/>
+<!-- Center Pin -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="flex flex-col items-center -mt-6">
+<span class="material-symbols-outlined text-[36px] text-primary" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<!-- OpenStreetMap Credit -->
+<div class="absolute bottom-2 right-2 px-2 py-1 rounded bg-surface/90 border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">OpenStreetMap</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+                Pin shows Gulshan-e-Iqbal, Karachi for drop-off coordination.
+              </p>
+</div>
+</div>
+<!-- Accepted Item Types -->
+<div class="flex flex-col gap-space-sm pt-space-sm border-t border-outline-variant">
+<span class="font-label-lg text-label-lg text-on-surface">Accepted item types</span>
+<div aria-label="Accepted item types" class="flex flex-wrap gap-space-sm" role="group">
+<button aria-pressed="true" class="min-h-[44px] px-space-md py-space-xs rounded border-[1.5px] border-on-surface bg-surface-container-highest font-label-lg text-label-lg text-on-surface transition-colors duration-150" data-chip="Clothing" onclick="toggleChip(this)" type="button">
+                Clothing
+              </button>
+<button aria-pressed="true" class="min-h-[44px] px-space-md py-space-xs rounded border-[1.5px] border-on-surface bg-surface-container-highest font-label-lg text-label-lg text-on-surface transition-colors duration-150" data-chip="Bedding" onclick="toggleChip(this)" type="button">
+                Bedding
+              </button>
+<button aria-pressed="false" class="min-h-[44px] px-space-md py-space-xs rounded border-[1.5px] border-outline-variant bg-surface font-body-md text-body-md text-on-surface-variant hover:bg-surface-container transition-colors duration-150" data-chip="Food" onclick="toggleChip(this)" type="button">
+                Food
+              </button>
+<button aria-pressed="false" class="min-h-[44px] px-space-md py-space-xs rounded border-[1.5px] border-outline-variant bg-surface font-body-md text-body-md text-on-surface-variant hover:bg-surface-container transition-colors duration-150" data-chip="Other" onclick="toggleChip(this)" type="button">
+                Other
+              </button>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pt-space-sm border-t border-outline-variant">
+<p class="font-body-md text-body-md text-secondary hidden" id="save-feedback" role="status">
+              Profile saved. Changes will appear once approved.
+            </p>
+<div class="sm:ml-auto">
+<button class="w-full sm:w-auto min-h-[44px] px-space-lg py-space-sm rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150" type="submit">
+                Save profile
+              </button>
+</div>
+</div>
+</form>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav aria-label="Mobile navigation" class="md:hidden sticky bottom-0 bg-surface-container-low border-t border-outline-variant flex items-center justify-around px-space-sm py-space-xs">
+<a class="flex flex-col items-center justify-center min-h-[44px] px-space-md text-on-surface-variant font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="campaign">campaign</span>
+<span>Needs</span>
+</a>
+<a class="flex flex-col items-center justify-center min-h-[44px] px-space-md text-on-surface-variant font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donations</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] px-space-md text-primary font-label-sm text-label-sm bg-primary-fixed rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<script>
+    function toggleChip(button) {
+      const isSelected = button.getAttribute('aria-pressed') === 'true';
+      if (isSelected) {
+        button.setAttribute('aria-pressed', 'false');
+        button.className = 'min-h-[44px] px-space-md py-space-xs rounded border-[1.5px] border-outline-variant bg-surface font-body-md text-body-md text-on-surface-variant hover:bg-surface-container transition-colors duration-150';
+      } else {
+        button.setAttribute('aria-pressed', 'true');
+        button.className = 'min-h-[44px] px-space-md py-space-xs rounded border-[1.5px] border-on-surface bg-surface-container-highest font-label-lg text-label-lg text-on-surface transition-colors duration-150';
+      }
+    }
+
+    function handleSaveProfile(event) {
+      event.preventDefault();
+      const feedback = document.getElementById('save-feedback');
+      feedback.classList.remove('hidden');
+    }
+  </script>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "name": "smartsurplus",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:db": "echo \"Run pgTAP against smartsurplus-test or local supabase test db\"",
+    "test:e2e": "playwright test",
+    "test:smoke": "vitest run --testNamePattern \"@smoke\" tests/unit tests/integration && playwright test --grep @smoke",
+    "test:one": "vitest run -t",
+    "check:behaviors": "node scripts/check-behaviors.mjs",
+    "test:all": "npm run lint && npm run typecheck && npm run check:behaviors && npm run test:unit && npm run test:integration && npm run test:e2e",
+    "ci": "npm run lint && npm run typecheck && npm run check:behaviors && npm run test:unit && npm run test:integration && npm run build"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.12.0",
+    "@supabase/supabase-js": "^2.49.1",
+    "lucide-react": "^0.475.0",
+    "next": "15.2.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "svix": "^1.59.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@tailwindcss/postcss": "^4.0.14",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "15.2.3",
+    "jsdom": "^26.0.0",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
+

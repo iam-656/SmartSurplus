@@ -1,0 +1,20 @@
+# Fails if private planning/agent files are ever tracked by git.
+name: private-docs-guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if private paths are tracked
+        run: |
+          bad="$(git ls-files .project .agents .claude AGENTS.md CLAUDE.md)"
+          if [ -n "$bad" ]; then
+            echo "::error::Private files are tracked in git:"; echo "$bad"; exit 1
+          fi
+          echo "No private files tracked."

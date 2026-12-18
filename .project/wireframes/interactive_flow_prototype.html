@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donation Needs Board — Interactive Flow Prototype</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#dfc0b9",
+            "on-surface": "#1d1c16",
+            "on-tertiary-container": "#ffeacf",
+            "inverse-surface": "#32302a",
+            "on-primary-fixed-variant": "#86220a",
+            "error": "#ba1a1a",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "secondary-fixed": "#bceddc",
+            "on-tertiary-fixed": "#281800",
+            "on-error": "#ffffff",
+            "primary-fixed": "#ffdad2",
+            "outline": "#8b716b",
+            "on-surface-variant": "#58423d",
+            "secondary-container": "#b9ead9",
+            "surface-container-highest": "#e7e2d8",
+            "primary-container": "#b8452b",
+            "surface-dim": "#dedad0",
+            "on-tertiary-fixed-variant": "#614000",
+            "inverse-primary": "#ffb4a3",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-background": "#1d1c16",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#ece8de",
+            "on-secondary-container": "#3d6b5e",
+            "on-primary-fixed": "#3d0600",
+            "tertiary-container": "#906200",
+            "tertiary-fixed-dim": "#fbbb50",
+            "on-secondary-fixed-variant": "#204f42",
+            "inverse-on-surface": "#f5f0e6",
+            "on-primary-container": "#ffe8e2",
+            "surface-variant": "#e7e2d8",
+            "error-container": "#ffdad6",
+            "primary": "#972d16",
+            "tertiary-fixed": "#ffddaf",
+            "on-secondary-fixed": "#002019",
+            "surface-container": "#f2ede3",
+            "on-secondary": "#ffffff",
+            "background": "#fef9ef",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "secondary": "#396759",
+            "surface": "#fef9ef",
+            "surface-tint": "#a73920",
+            "secondary-fixed-dim": "#a0d1c0",
+            "surface-bright": "#fef9ef"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Fraunces"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "label-lg": ["Public Sans"],
+            "headline-md": ["Fraunces"],
+            "body-md": ["Public Sans"],
+            "stat-number": ["Fraunces"],
+            "label-sm": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "body-lg": ["Public Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<!-- Top Editorial Header -->
+<header class="bg-surface border-b-[1.5px] border-outline-variant">
+<div class="max-w-[1120px] mx-auto px-space-md md:px-space-xl py-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded border-[1.5px] border-outline-variant bg-surface-container-low mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[16px]">account_tree</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pakistan Community Notice Board</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+            Donation Needs Board — Interactive Flow Prototype
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+            All 15 screens organized in logical user journey order.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface">15 Screens Mapped</span>
+</div>
+</div>
+</div>
+<!-- Interactive Flow Tabs -->
+<nav aria-label="Flow categories" class="flex flex-wrap gap-space-sm mt-space-lg" id="flow-tabs">
+<button class="flow-tab min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-on-surface bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors duration-150 flex items-center gap-2" data-filter="all" type="button">
+          All Flows (15)
+        </button>
+<button class="flow-tab min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors duration-150 flex items-center gap-2" data-filter="entry" type="button">
+          1. Entry &amp; Auth (1)
+        </button>
+<button class="flow-tab min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors duration-150 flex items-center gap-2" data-filter="donor" type="button">
+          2. Donor Journey (9)
+        </button>
+<button class="flow-tab min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors duration-150 flex items-center gap-2" data-filter="org" type="button">
+          3. Organization Journey (4)
+        </button>
+<button class="flow-tab min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors duration-150 flex items-center gap-2" data-filter="admin" type="button">
+          4. Admin Journey (1)
+        </button>
+</nav>
+</div>
+</header>
+<!-- Main Flow Canvas -->
+<main class="max-w-[1120px] mx-auto px-space-md md:px-space-xl py-space-xl space-y-12" id="flow-canvas">
+<!-- Section 1: Entry & Role Selection -->
+<section class="flow-section" data-section="entry">
+<div class="flex items-center justify-between border-b-[1.5px] border-outline-variant pb-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Section 1</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Entry &amp; Role Selection</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">1 Screen</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- SC-01 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-01">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 1 · SC-01</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">login</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Sign in and role</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Email code sign-in &amp; one-time role choice: Donor vs Organization.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Entry Point</span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+              View Screen
+            </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 2: Donor Journey -->
+<section class="flow-section" data-section="donor">
+<div class="flex items-center justify-between border-b-[1.5px] border-outline-variant pb-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded border-[1.5px] border-outline-variant bg-secondary-container font-label-sm text-label-sm text-on-secondary-container">Section 2</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Donor Journey (Give items to organizations)</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">9 Screens</span>
+</div>
+<!-- Primary Sequential Flow (Steps 1 to 6) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-space-lg gap-y-space-lg">
+<!-- SC-06 -->
+<div class="relative flex items-stretch">
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-06">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 1 · SC-06</span>
+<span class="material-symbols-outlined text-primary text-[20px]">volunteer_activism</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Donate Board</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Browse nearby needs, filter by distance/due date.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next: Need Detail <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+                View Screen
+              </button>
+</div>
+</article>
+</div>
+<!-- SC-07 + Branch SC-15 -->
+<div class="relative flex flex-col gap-space-sm">
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-07">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 2 · SC-07</span>
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Need Detail</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">View full ledger, condition rules, drop-off details.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next: Pledge Photo <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+                View Screen
+              </button>
+</div>
+</article>
+<!-- Branch: SC-15 -->
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-error-container/30 p-space-md flex items-center justify-between gap-space-sm transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-15">
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface font-label-sm text-label-sm text-error">Branch · SC-15</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Report Dialog</h4>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Flag fake/wrong/closed need.</p>
+</div>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest shrink-0" type="button">
+              View Screen
+            </button>
+</article>
+</div>
+<!-- SC-08 -->
+<div class="relative flex items-stretch">
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-08">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 3 · SC-08</span>
+<span class="material-symbols-outlined text-primary text-[20px]">photo_camera</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Pledge Step 1: Photo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Upload item photo for AI suggestion.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next: Review &amp; Confirm <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+                View Screen
+              </button>
+</div>
+</article>
+</div>
+<!-- SC-09 -->
+<div class="relative flex items-stretch">
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-09">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 4 · SC-09</span>
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Pledge Step 2: Review &amp; Confirm</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Verify AI fields, choose Drop-off or Pickup, acknowledge unverified org.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next: Status Tab <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+                View Screen
+              </button>
+</div>
+</article>
+</div>
+<!-- SC-11 -->
+<div class="relative flex items-stretch">
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-11">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 5 · SC-11</span>
+<span class="material-symbols-outlined text-primary text-[20px]">checklist</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Donor: Status Tab</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Track Pledged → Delivered → Received, or Rejected/Cancelled.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next: Pledge Chat <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+                View Screen
+              </button>
+</div>
+</article>
+</div>
+<!-- SC-12 -->
+<div class="relative flex items-stretch">
+<article class="step-card w-full cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-12">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 6 · SC-12</span>
+<span class="material-symbols-outlined text-primary text-[20px]">chat</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Pledge Chat</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Coordinate drop-off with organization.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Journey Complete</span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors duration-150" type="button">
+                View Screen
+              </button>
+</div>
+</article>
+</div>
+</div>
+<!-- Supporting Views -->
+<div class="mt-space-lg pt-space-lg border-t-[1.5px] border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant mb-space-md">Supporting Views</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- SC-13 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex items-center justify-between gap-space-md transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-13">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Supporting · SC-13</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Impact</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Cumulative community totals.</p>
+</div>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest shrink-0" type="button">
+              View Screen
+            </button>
+</article>
+<!-- SC-14 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex items-center justify-between gap-space-md transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-14">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Supporting · SC-14</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Profile and settings</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Contact details &amp; privacy notices.</p>
+</div>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest shrink-0" type="button">
+              View Screen
+            </button>
+</article>
+</div>
+</div>
+</section>
+<!-- Section 3: Organization Journey -->
+<section class="flow-section" data-section="org">
+<div class="flex items-center justify-between border-b-[1.5px] border-outline-variant pb-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded border-[1.5px] border-outline-variant bg-tertiary-fixed font-label-sm text-label-sm text-on-tertiary-fixed">Section 3</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Organization Journey (Receive donations)</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">4 Screens</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- SC-02 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-02">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 1 · SC-02</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">storefront</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Organization Profile</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Create profile, map pin, pending admin approval.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest" type="button">
+              View Screen
+            </button>
+</div>
+</article>
+<!-- SC-04 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-04">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 2 · SC-04</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">list_alt</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Organization: Needs List</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Track active, closed, and fulfilled needs.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest" type="button">
+              View Screen
+            </button>
+</div>
+</article>
+<!-- SC-05 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-05">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 3 · SC-05</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">edit_note</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">New or Edit Need</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Post a need with live donor card preview.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">Next <span class="font-bold">→</span></span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest" type="button">
+              View Screen
+            </button>
+</div>
+</article>
+<!-- SC-10 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-10">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 4 · SC-10</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">inventory</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Organization: Donations Tab</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Confirm received quantities, reject with reason, chat with donors.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Journey Complete</span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest" type="button">
+              View Screen
+            </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 4: Admin Journey -->
+<section class="flow-section" data-section="admin">
+<div class="flex items-center justify-between border-b-[1.5px] border-outline-variant pb-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded border-[1.5px] border-outline-variant bg-primary-fixed font-label-sm text-label-sm text-on-primary-fixed">Section 4</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Admin Journey</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">1 Screen</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- SC-03 -->
+<article class="step-card cursor-pointer rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg flex flex-col justify-between transition-colors duration-150 hover:bg-surface-container" data-screen-id="SC-03">
+<div>
+<div class="flex items-center justify-between gap-2 mb-space-sm">
+<span class="px-2 py-0.5 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface">Step 1 · SC-03</span>
+<span class="material-symbols-outlined text-primary text-[20px]">admin_panel_settings</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Admin: Approvals &amp; Reports</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Approve/reject pending organizations &amp; handle open reports.</p>
+</div>
+<div class="mt-space-lg pt-space-md border-t-[1.5px] border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Moderation</span>
+<button class="view-screen-btn min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest" type="button">
+              View Screen
+            </button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Interactive Screen Preview Modal -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden bg-on-surface/50 flex items-center justify-center p-space-md" id="preview-modal" role="dialog">
+<div class="bg-surface border-[1.5px] border-on-surface rounded-lg w-full max-w-[680px] max-h-[90vh] flex flex-col overflow-hidden">
+<!-- Modal Header -->
+<div class="bg-surface-container-low border-b-[1.5px] border-outline-variant px-space-lg py-space-md flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded border-[1.5px] border-outline-variant bg-surface-container-highest font-label-sm text-label-sm text-on-surface" id="modal-badge">SC-01</span>
+<span class="font-label-md text-label-md text-on-surface-variant" id="modal-journey">Entry &amp; Role Selection</span>
+</div>
+<button aria-label="Close preview" class="min-h-[44px] min-w-[44px] rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface hover:bg-surface-container-highest flex items-center justify-center transition-colors duration-150" id="modal-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg overflow-y-auto space-y-space-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface" id="modal-title">Sign in and role</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1" id="modal-desc">Email code sign-in &amp; one-time role choice: Donor vs Organization.</p>
+</div>
+<!-- Tactile Wireframe Preview Box -->
+<div class="rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low p-space-lg">
+<div class="flex items-center justify-between mb-space-md pb-space-sm border-b-[1.5px] border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Interactive Screen Preview</span>
+<span class="font-label-sm text-label-sm text-secondary">Donation Needs Board UI</span>
+</div>
+<div class="space-y-space-md" id="modal-wireframe">
+<!-- Dynamically populated wireframe -->
+</div>
+</div>
+</div>
+<!-- Modal Footer (Previous / Next Step Navigation) -->
+<div class="bg-surface-container-low border-t-[1.5px] border-outline-variant px-space-lg py-space-md flex items-center justify-between gap-space-md">
+<button class="min-h-[44px] px-space-md py-2 rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container-highest disabled:opacity-40 disabled:pointer-events-none transition-colors duration-150" id="modal-prev" type="button">
+          ← Previous Step
+        </button>
+<span class="font-label-md text-label-md text-on-surface-variant" id="modal-counter">1 of 15</span>
+<button class="min-h-[44px] px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary disabled:opacity-40 disabled:pointer-events-none transition-colors duration-150" id="modal-next" type="button">
+          Next Step →
+        </button>
+</div>
+</div>
+</div>
+<script>
+    const screens = [
+      {
+        id: "SC-01",
+        step: "Step 1",
+        journey: "1. Entry & Role Selection",
+        title: "Sign in and role",
+        desc: "Email code sign-in & one-time role choice: Donor vs Organization.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-3">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Welcome to Donation Needs Board</div>
+            <div class="h-11 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low px-3 flex items-center text-on-surface-variant font-body-md text-body-md">ali.khan@example.pk</div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3 rounded-lg border-[1.5px] border-on-surface bg-surface-container-highest font-label-md text-label-md text-center">I am a Donor</div>
+              <div class="p-3 rounded-lg border-[1.5px] border-outline-variant bg-surface font-label-md text-label-md text-center">Organization</div>
+            </div>
+            <div class="min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center">Send Verification Code</div>
+          </div>`
+      },
+      {
+        id: "SC-06",
+        step: "Step 1",
+        journey: "2. Donor Journey",
+        title: "Donate Board",
+        desc: "Browse nearby needs, filter by distance/due date.",
+        wireframe: `
+          <div class="space-y-3">
+            <div class="flex gap-2">
+              <span class="px-3 py-1.5 rounded border-[1.5px] border-on-surface bg-surface-container-highest font-label-sm text-label-sm">Within 5 km</span>
+              <span class="px-3 py-1.5 rounded border-[1.5px] border-outline-variant bg-surface font-label-sm text-label-sm">Urgent (48h)</span>
+            </div>
+            <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+              <div class="flex justify-between items-start">
+                <span class="font-headline-sm text-headline-sm text-on-surface">Winter Blankets (20 needed)</span>
+                <span class="font-label-sm text-label-sm text-primary">2.1 km</span>
+              </div>
+              <div class="w-full h-3 rounded border-[1.5px] border-outline-variant bg-surface-container-highest overflow-hidden flex">
+                <div class="bg-secondary h-full w-1/2"></div>
+                <div class="bg-tertiary-fixed-dim h-full w-1/4"></div>
+              </div>
+              <div class="font-label-sm text-label-sm text-on-surface-variant">10 Received · 5 Promised · 5 Remaining</div>
+            </div>
+          </div>`
+      },
+      {
+        id: "SC-07",
+        step: "Step 2",
+        journey: "2. Donor Journey",
+        title: "Need Detail",
+        desc: "View full ledger, condition rules, drop-off details.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="font-headline-sm text-headline-sm text-on-surface">Edhi Center Gulberg</span>
+              <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Verified Org</span>
+            </div>
+            <div class="text-on-surface-variant font-body-md text-body-md">Condition: Clean, gently used or new heavy blankets. Drop-off 9am–6pm daily.</div>
+            <div class="flex gap-2 pt-1">
+              <div class="flex-1 min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center">Pledge Items</div>
+              <div class="min-h-[44px] px-3 rounded-lg border-[1.5px] border-outline-variant bg-surface text-error font-label-md text-label-md flex items-center justify-center">Report</div>
+            </div>
+          </div>`
+      },
+      {
+        id: "SC-15",
+        step: "Branch",
+        journey: "2. Donor Journey (Branch)",
+        title: "Report Dialog",
+        desc: "Flag fake/wrong/closed need.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-3">
+            <div class="font-headline-sm text-headline-sm text-error">Report Need</div>
+            <div class="space-y-2 font-body-md text-body-md">
+              <div class="p-2 rounded border-[1.5px] border-on-surface bg-surface-container-low">Need is already closed / fulfilled</div>
+              <div class="p-2 rounded border-[1.5px] border-outline-variant bg-surface">Incorrect address or contact</div>
+            </div>
+            <div class="min-h-[44px] rounded-lg bg-error text-on-error font-label-lg text-label-lg flex items-center justify-center">Submit Report</div>
+          </div>`
+      },
+      {
+        id: "SC-08",
+        step: "Step 3",
+        journey: "2. Donor Journey",
+        title: "Pledge Step 1: Photo",
+        desc: "Upload item photo for AI suggestion.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-3 text-center">
+            <div class="border-[1.5px] border-dashed border-outline rounded-lg p-6 bg-surface-container-low">
+              <span class="material-symbols-outlined text-primary text-[32px]">add_a_photo</span>
+              <div class="font-label-md text-label-md text-on-surface mt-1">Tap to upload item photo</div>
+              <div class="font-label-sm text-label-sm text-on-surface-variant">AI will auto-detect item type &amp; condition</div>
+            </div>
+          </div>`
+      },
+      {
+        id: "SC-09",
+        step: "Step 4",
+        journey: "2. Donor Journey",
+        title: "Pledge Step 2: Review & Confirm",
+        desc: "Verify AI fields, choose Drop-off or Pickup, acknowledge unverified org.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-3">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Confirm Pledge: 3 Winter Blankets</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-lg border-[1.5px] border-on-surface bg-surface-container-highest font-label-md text-label-md text-center">I will Drop-off</div>
+              <div class="p-2.5 rounded-lg border-[1.5px] border-outline-variant bg-surface font-label-md text-label-md text-center">Request Pickup</div>
+            </div>
+            <div class="min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center">Confirm Pledge</div>
+          </div>`
+      },
+      {
+        id: "SC-11",
+        step: "Step 5",
+        journey: "2. Donor Journey",
+        title: "Donor: Status Tab",
+        desc: "Track Pledged → Delivered → Received, or Rejected/Cancelled.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-headline-sm text-headline-sm text-on-surface">3 Winter Blankets</span>
+              <span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Pledged</span>
+            </div>
+            <div class="font-body-md text-body-md text-on-surface-variant">Edhi Center Gulberg · Drop-off scheduled</div>
+            <div class="pt-2 flex gap-2">
+              <div class="min-h-[44px] px-3 rounded-lg border-[1.5px] border-outline-variant bg-surface font-label-md text-label-md flex items-center">Open Chat</div>
+              <div class="min-h-[44px] px-3 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md flex items-center">Mark Delivered</div>
+            </div>
+          </div>`
+      },
+      {
+        id: "SC-12",
+        step: "Step 6",
+        journey: "2. Donor Journey",
+        title: "Pledge Chat",
+        desc: "Coordinate drop-off with organization.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="p-2.5 rounded-lg bg-surface-container-low border-[1.5px] border-outline-variant font-body-md text-body-md">Org: "Gate 2 is open until 6pm today."</div>
+            <div class="p-2.5 rounded-lg bg-secondary-container text-on-secondary-container font-body-md text-body-md text-right">You: "Arriving at 4:30pm!"</div>
+            <div class="h-11 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low px-3 flex items-center text-on-surface-variant font-body-md text-body-md">Type a message...</div>
+          </div>`
+      },
+      {
+        id: "SC-13",
+        step: "Supporting",
+        journey: "2. Donor Journey (Supporting)",
+        title: "Impact",
+        desc: "Cumulative community totals.",
+        wireframe: `
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md">
+              <div class="font-stat-number text-stat-number text-secondary">1,420</div>
+              <div class="font-label-sm text-label-sm text-on-surface-variant">Items Delivered</div>
+            </div>
+            <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md">
+              <div class="font-stat-number text-stat-number text-primary">38</div>
+              <div class="font-label-sm text-label-sm text-on-surface-variant">Active Orgs</div>
+            </div>
+          </div>`
+      },
+      {
+        id: "SC-14",
+        step: "Supporting",
+        journey: "2. Donor Journey (Supporting)",
+        title: "Profile and settings",
+        desc: "Contact details & privacy notices.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Ali Khan · Donor</div>
+            <div class="font-body-md text-body-md text-on-surface-variant">Phone: +92 300 1234567 (Shared only on confirmed pledges)</div>
+            <div class="min-h-[44px] px-3 rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low font-label-md text-label-md flex items-center w-fit">Sign Out</div>
+          </div>`
+      },
+      {
+        id: "SC-02",
+        step: "Step 1",
+        journey: "3. Organization Journey",
+        title: "Organization Profile",
+        desc: "Create profile, map pin, pending admin approval.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-headline-sm text-headline-sm text-on-surface">Al-Khidmat Lahore</span>
+              <span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Pending Approval</span>
+            </div>
+            <div class="h-20 rounded border-[1.5px] border-outline-variant bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant">Map Pin: Gulberg III, Lahore</div>
+          </div>`
+      },
+      {
+        id: "SC-04",
+        step: "Step 2",
+        journey: "3. Organization Journey",
+        title: "Organization: Needs List",
+        desc: "Track active, closed, and fulfilled needs.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-headline-sm text-headline-sm text-on-surface">Active Needs (3)</span>
+              <span class="px-3 py-1.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm">+ Post Need</span>
+            </div>
+            <div class="p-2.5 rounded border-[1.5px] border-outline-variant bg-surface-container-low font-body-md text-body-md">Winter Blankets — 10/20 Received</div>
+          </div>`
+      },
+      {
+        id: "SC-05",
+        step: "Step 3",
+        journey: "3. Organization Journey",
+        title: "New or Edit Need",
+        desc: "Post a need with live donor card preview.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Post New Need</div>
+            <div class="h-10 rounded border-[1.5px] border-outline-variant bg-surface-container-low px-3 flex items-center text-on-surface-variant font-body-md text-body-md">Item: Dry Rations Pack</div>
+            <div class="min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center">Publish Need</div>
+          </div>`
+      },
+      {
+        id: "SC-10",
+        step: "Step 4",
+        journey: "3. Organization Journey",
+        title: "Organization: Donations Tab",
+        desc: "Confirm received quantities, reject with reason, chat with donors.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Incoming Pledge: 3 Blankets</div>
+            <div class="flex gap-2 pt-1">
+              <div class="flex-1 min-h-[44px] rounded-lg bg-secondary text-on-secondary font-label-md text-label-md flex items-center justify-center">Confirm Received</div>
+              <div class="min-h-[44px] px-3 rounded-lg border-[1.5px] border-outline-variant bg-surface text-error font-label-md text-label-md flex items-center justify-center">Reject</div>
+            </div>
+          </div>`
+      },
+      {
+        id: "SC-03",
+        step: "Step 1",
+        journey: "4. Admin Journey",
+        title: "Admin: Approvals & Reports",
+        desc: "Approve/reject pending organizations & handle open reports.",
+        wireframe: `
+          <div class="bg-surface border-[1.5px] border-outline-variant rounded-lg p-space-md space-y-2">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Pending Org: Al-Khidmat Lahore</div>
+            <div class="flex gap-2 pt-1">
+              <div class="flex-1 min-h-[44px] rounded-lg bg-secondary text-on-secondary font-label-md text-label-md flex items-center justify-center">Approve Org</div>
+              <div class="min-h-[44px] px-3 rounded-lg border-[1.5px] border-outline-variant bg-surface text-error font-label-md text-label-md flex items-center justify-center">Reject</div>
+            </div>
+          </div>`
+      }
+    ];
+
+    let currentIndex = 0;
+
+    const modal = document.getElementById('preview-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalJourney = document.getElementById('modal-journey');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalWireframe = document.getElementById('modal-wireframe');
+    const modalCounter = document.getElementById('modal-counter');
+    const modalPrev = document.getElementById('modal-prev');
+    const modalNext = document.getElementById('modal-next');
+    const modalClose = document.getElementById('modal-close');
+
+    function highlightActiveCard(screenId) {
+      document.querySelectorAll('.step-card').forEach(card => {
+        if (card.dataset.screenId === screenId) {
+          card.classList.add('border-primary', 'bg-surface-container');
+          card.classList.remove('border-outline-variant', 'bg-surface-container-low');
+        } else {
+          card.classList.remove('border-primary', 'bg-surface-container');
+          card.classList.add('border-outline-variant', 'bg-surface-container-low');
+        }
+      });
+    }
+
+    function openModal(index) {
+      currentIndex = index;
+      const s = screens[currentIndex];
+      modalBadge.textContent = `${s.step} · ${s.id}`;
+      modalJourney.textContent = s.journey;
+      modalTitle.textContent = s.title;
+      modalDesc.textContent = s.desc;
+      modalWireframe.innerHTML = s.wireframe;
+      modalCounter.textContent = `${currentIndex + 1} of ${screens.length}`;
+      modalPrev.disabled = currentIndex === 0;
+      modalNext.disabled = currentIndex === screens.length - 1;
+      highlightActiveCard(s.id);
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+
+    document.querySelectorAll('.step-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = screens.findIndex(s => s.id === card.dataset.screenId);
+        if (idx !== -1) openModal(idx);
+      });
+    });
+
+    modalPrev.addEventListener('click', () => {
+      if (currentIndex > 0) openModal(currentIndex - 1);
+    });
+
+    modalNext.addEventListener('click', () => {
+      if (currentIndex < screens.length - 1) openModal(currentIndex + 1);
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft' && currentIndex > 0) openModal(currentIndex - 1);
+      if (e.key === 'ArrowRight' && currentIndex < screens.length - 1) openModal(currentIndex + 1);
+    });
+
+    // Flow Tabs Filtering
+    const tabs = document.querySelectorAll('.flow-tab');
+    const sections = document.querySelectorAll('.flow-section');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach(t => {
+          t.classList.remove('border-on-surface', 'bg-surface-container-highest', 'text-on-surface');
+          t.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+        });
+        tab.classList.add('border-on-surface', 'bg-surface-container-highest', 'text-on-surface');
+        tab.classList.remove('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+
+        sections.forEach(sec => {
+          if (filter === 'all' || sec.dataset.section === filter) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #F7F2E8;
+  --color-ink: #1E2420;
+  --color-kiln: #B8452B;
+  --color-pine: #2F5D50;
+  --color-saffron: #E0A33A;
+  --color-wool: #E4D9C3;
+  --color-wool-dark: #CDBF9F;
+  --color-slate: #5B6670;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-kiln: var(--color-kiln);
+  --color-pine: var(--color-pine);
+  --color-saffron: var(--color-saffron);
+  --color-wool: var(--color-wool);
+  --color-wool-dark: var(--color-wool-dark);
+  --color-slate: var(--color-slate);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-public-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: start;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  line-height: 1.2;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-saffron),
+    var(--color-saffron) 4px,
+    rgba(30, 36, 32, 0.2) 4px,
+    rgba(30, 36, 32, 0.2) 8px
+  );
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your needs — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .saffron-hatch {
+      background-color: #fbbb50;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(40, 24, 0, 0.16),
+        rgba(40, 24, 0, 0.16) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- Left Rail Navigation (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 sticky top-0 left-0 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-inverse-surface">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="px-space-sm pt-space-sm pb-space-md border-b border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<div aria-label="Organization logo" class="w-9 h-9 rounded-lg bg-primary-fixed border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-inverse-primary leading-tight">Donation Needs Board</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-space-xs">Organization Portal</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Organization navigation" class="flex flex-col gap-space-xs">
+<a aria-current="page" class="flex items-center gap-space-md px-space-md min-h-[44px] text-primary dark:text-inverse-primary font-label-lg text-label-lg bg-primary-fixed dark:bg-primary-container rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="campaign" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span>Needs</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md min-h-[44px] text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md min-h-[44px] text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<div class="px-space-sm pt-space-md border-t border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Edhi Community Center</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Lahore, Pakistan</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 px-space-md sm:px-space-lg lg:px-space-xl py-space-lg lg:py-space-xl pb-24 md:pb-space-xl">
+<div class="max-w-[1120px] mx-auto">
+<!-- Page Header -->
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-md pb-space-lg mb-space-lg border-b border-outline-variant">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Your needs</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Track active requests, incoming pledges, and fulfilled items.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-space-sm bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-lg shrink-0 hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>Post a need</span>
+</button>
+</header>
+<!-- Needs Grid -->
+<section aria-label="Organization needs list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md lg:gap-space-lg">
+<!-- Card 1: Winter blankets -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg p-space-lg flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Winter blankets</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">of 50 needed • Needed by Fri 19 Dec</p>
+</div>
+<!-- Ledger: Three labeled number columns + segmented bar -->
+<div class="bg-surface-container border-[1.5px] border-outline-variant rounded-lg p-space-md flex flex-col gap-space-md">
+<div class="grid grid-cols-3 gap-space-sm">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">Received</span>
+<span class="block font-stat-number text-stat-number text-on-surface mt-space-xs">12</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-tertiary">Promised</span>
+<span class="block font-stat-number text-stat-number text-on-surface mt-space-xs">20</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Still needed</span>
+<span class="block font-stat-number text-stat-number text-on-surface mt-space-xs">18</span>
+</div>
+</div>
+<!-- Segmented Bar: 12/50 = 24%, 20/50 = 40%, 18/50 = 36% -->
+<div aria-label="12 received, 20 promised, 18 still needed out of 50" class="w-full h-3 rounded-DEFAULT border-[1.5px] border-outline-variant bg-surface-container-high flex overflow-hidden" role="progressbar">
+<div class="bg-secondary h-full" style="width: 24%;" title="Received: 12"></div>
+<div class="saffron-hatch h-full border-l border-outline-variant" style="width: 40%;" title="Promised: 20"></div>
+<div class="bg-surface-container h-full border-l border-outline-variant" style="width: 36%;" title="Still needed: 18"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<button class="flex-1 inline-flex items-center justify-center bg-surface-container-low border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-md hover:bg-surface-container transition-colors duration-150" type="button">
+              Edit
+            </button>
+<button class="flex-1 inline-flex items-center justify-center bg-transparent border-[1.5px] border-error text-error font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-md hover:bg-error-container transition-colors duration-150" type="button">
+              Close need
+            </button>
+</div>
+</article>
+<!-- Card 2: Children's sweaters -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg p-space-lg flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div>
+<span class="inline-block rounded-DEFAULT border-[1.5px] border-outline-variant bg-surface-container px-space-sm py-space-xs font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Closed</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Children's sweaters</h3>
+</div>
+<div class="bg-surface-container border-[1.5px] border-outline-variant rounded-lg p-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant">2 pledges still waiting for you</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<button class="flex-1 inline-flex items-center justify-center bg-surface-container-low border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-md hover:bg-surface-container transition-colors duration-150" type="button">
+              Edit
+            </button>
+<button class="flex-1 inline-flex items-center justify-center bg-transparent border-[1.5px] border-error text-error font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-md opacity-40 cursor-not-allowed" disabled="" type="button">
+              Close need
+            </button>
+</div>
+</article>
+<!-- Card 3: Cooking pots -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg p-space-lg flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div>
+<span class="inline-block rounded-DEFAULT border-[1.5px] border-secondary bg-secondary-fixed px-space-sm py-space-xs font-label-sm text-label-sm text-on-secondary-fixed mb-space-sm">Fulfilled</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Cooking pots</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">of 50 needed</p>
+</div>
+<!-- Ledger: Three labeled number columns + segmented bar -->
+<div class="bg-surface-container border-[1.5px] border-outline-variant rounded-lg p-space-md flex flex-col gap-space-md">
+<div class="grid grid-cols-3 gap-space-sm">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">Received</span>
+<span class="block font-stat-number text-stat-number text-on-surface mt-space-xs">50</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-tertiary">Promised</span>
+<span class="block font-stat-number text-stat-number text-on-surface mt-space-xs">0</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Still needed</span>
+<span class="block font-stat-number text-stat-number text-on-surface mt-space-xs">0</span>
+</div>
+</div>
+<!-- Segmented Bar: 50/50 = 100% -->
+<div aria-label="50 received, 0 promised, 0 still needed out of 50" class="w-full h-3 rounded-DEFAULT border-[1.5px] border-outline-variant bg-surface-container-high flex overflow-hidden" role="progressbar">
+<div class="bg-secondary h-full" style="width: 100%;" title="Received: 50"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<button class="flex-1 inline-flex items-center justify-center bg-surface-container-low border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-md hover:bg-surface-container transition-colors duration-150" type="button">
+              Edit
+            </button>
+<button class="flex-1 inline-flex items-center justify-center bg-transparent border-[1.5px] border-error text-error font-label-lg text-label-lg rounded-lg min-h-[44px] px-space-md hover:bg-error-container transition-colors duration-150" type="button">
+              Close need
+            </button>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-surface-container-low border-t border-outline-variant flex items-center justify-around px-space-sm py-space-xs z-10">
+<a aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] min-w-[64px] px-space-sm py-space-xs rounded-lg bg-primary-fixed text-primary font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="campaign" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span>Needs</span>
+</a>
+<a class="flex flex-col items-center justify-center min-h-[44px] min-w-[64px] px-space-sm py-space-xs rounded-lg text-on-surface-variant font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center min-h-[44px] min-w-[64px] px-space-sm py-space-xs rounded-lg text-on-surface-variant font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

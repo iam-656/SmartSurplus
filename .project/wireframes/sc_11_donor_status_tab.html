@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donation Needs Board — Status</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #fef9ef;
+      color: #1d1c16;
+      font-family: 'Public Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Desktop Left Rail Navigation (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 sticky top-0 bg-surface-container-low border-r border-outline-variant rounded-none shadow-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Header -->
+<div class="flex items-center gap-3 px-2 pt-2">
+<div aria-label="Community organizer avatar" class="w-10 h-10 rounded-xl bg-surface-variant border-[1.5px] border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-on-surface truncate">Donation Needs Board</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pakistan Community</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary navigation" class="flex flex-col gap-1">
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-lg" href="#donate">
+<span class="material-symbols-outlined text-[20px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donate</span>
+</a>
+<a aria-current="page" class="text-primary font-label-lg text-label-lg border-l-2 border-primary pl-3 min-h-[44px] flex items-center gap-3 bg-surface-container hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#status">
+<span class="material-symbols-outlined text-[20px]" data-icon="checklist">checklist</span>
+<span>Status</span>
+</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-lg" href="#profile">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Action -->
+<div class="pt-space-md border-t border-outline-variant">
+<button class="w-full min-h-[44px] px-4 rounded-xl bg-surface border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span>Post Need</span>
+</button>
+</div>
+</aside>
+<!-- Mobile Top Header -->
+<header class="md:hidden bg-surface border-b border-outline-variant px-space-md py-3 flex items-center justify-between sticky top-0 z-20">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Donation Needs Board</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pakistan Community</div>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-variant border-[1.5px] border-on-surface font-label-sm text-label-sm text-on-surface">Status</span>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-space-md md:px-space-xl py-space-lg md:py-space-xl pb-24 md:pb-space-xl">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Your Pledges</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Track each pledge's progress and proof of arrival.</p>
+</div>
+<!-- Filter Chips (Selected uses Wool #E4D9C3 / surface-variant fill with Ink border and bold text) -->
+<div aria-label="Filter pledges" class="flex flex-wrap items-center gap-2" role="tablist">
+<button aria-selected="true" class="filter-chip min-h-[44px] px-3.5 rounded bg-surface-variant border-[1.5px] border-on-surface text-on-surface font-label-md text-label-md font-bold transition-colors duration-150" data-filter="all" role="tab" type="button">
+          All (4)
+        </button>
+<button aria-selected="false" class="filter-chip min-h-[44px] px-3.5 rounded bg-surface border-[1.5px] border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors duration-150" data-filter="active" role="tab" type="button">
+          Active (2)
+        </button>
+<button aria-selected="false" class="filter-chip min-h-[44px] px-3.5 rounded bg-surface border-[1.5px] border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors duration-150" data-filter="closed" role="tab" type="button">
+          Closed (2)
+        </button>
+</div>
+</div>
+<!-- Pledge Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md md:gap-space-lg" id="pledge-grid">
+<!-- Card 1: Winter blankets x 10 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md" data-status="active">
+<div>
+<div class="flex items-start justify-between gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Winter blankets x 10</h2>
+<span class="shrink-0 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-fixed-variant border border-secondary font-label-sm text-label-sm">Received</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-1.5">
+<span class="font-body-md text-body-md text-on-surface-variant">Al-Noor Welfare Trust</span>
+<span class="px-1.5 py-0.5 rounded bg-surface border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Not verified</span>
+</div>
+<!-- Timeline: 3 filled dots -->
+<div class="mt-space-lg pt-space-md border-t border-outline-variant">
+<ol class="flex items-center justify-between gap-2 relative">
+<li class="flex flex-col items-start gap-1.5 flex-1">
+<div class="flex items-center w-full">
+<span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-secondary border-[1.5px] border-secondary shrink-0"></span>
+<div class="h-[1.5px] bg-secondary flex-1 ml-1"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Pledged 14 Dec</span>
+</li>
+<li class="flex flex-col items-start gap-1.5 flex-1">
+<div class="flex items-center w-full">
+<span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-secondary border-[1.5px] border-secondary shrink-0"></span>
+<div class="h-[1.5px] bg-secondary flex-1 ml-1"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Delivered 15 Dec</span>
+</li>
+<li class="flex flex-col items-start gap-1.5">
+<div class="flex items-center">
+<span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-secondary border-[1.5px] border-secondary shrink-0"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Received 15 Dec</span>
+</li>
+</ol>
+</div>
+<p class="mt-space-md font-label-md text-label-md text-secondary bg-surface border-[1.5px] border-outline-variant rounded-xl px-3 py-2">
+            Organization confirmed 8 of 10
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<button class="min-h-[44px] px-4 rounded-xl bg-surface border-[1.5px] border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150 inline-flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span>Open chat</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Children's sweaters x 4 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md" data-status="active">
+<div>
+<div class="flex items-start justify-between gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Children's sweaters x 4</h2>
+<span class="shrink-0 px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary font-label-sm text-label-sm">Pledged</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-1.5">
+<span class="font-body-md text-body-md text-on-surface-variant">Hamdard Shelter</span>
+<span class="px-1.5 py-0.5 rounded bg-surface border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Not verified</span>
+</div>
+<!-- Timeline: Pledged filled, Delivered & Received outlined -->
+<div class="mt-space-lg pt-space-md border-t border-outline-variant">
+<ol class="flex items-center justify-between gap-2 relative">
+<li class="flex flex-col items-start gap-1.5 flex-1">
+<div class="flex items-center w-full">
+<span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-secondary border-[1.5px] border-secondary shrink-0"></span>
+<div class="h-[1.5px] bg-outline-variant flex-1 ml-1"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Pledged 16 Dec</span>
+</li>
+<li class="flex flex-col items-start gap-1.5 flex-1">
+<div class="flex items-center w-full">
+<span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-surface border-[1.5px] border-outline shrink-0"></span>
+<div class="h-[1.5px] bg-outline-variant flex-1 ml-1"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Delivered</span>
+</li>
+<li class="flex flex-col items-start gap-1.5">
+<div class="flex items-center">
+<span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-surface border-[1.5px] border-outline shrink-0"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Received</span>
+</li>
+</ol>
+</div>
+</div>
+<!-- Actions: "I delivered it" (Kiln - only one on screen) and outlined "Cancel pledge" -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<button class="min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150 inline-flex items-center justify-center" id="deliver-btn" type="button">
+            I delivered it
+          </button>
+<button class="min-h-[44px] px-4 rounded-xl bg-surface border-[1.5px] border-error text-error font-label-lg text-label-lg hover:bg-error-container transition-colors duration-150 inline-flex items-center justify-center" type="button">
+            Cancel pledge
+          </button>
+</div>
+</article>
+<!-- Card 3: Cooking pots x 2 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md" data-status="closed">
+<div>
+<div class="flex items-start justify-between gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Cooking pots x 2</h2>
+<span class="shrink-0 px-2 py-0.5 rounded bg-error-container text-on-error-container border border-error font-label-sm text-label-sm">Rejected</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-1.5">
+<span class="font-body-md text-body-md text-on-surface-variant">Al-Noor Welfare Trust</span>
+<span class="px-1.5 py-0.5 rounded bg-surface border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Not verified</span>
+</div>
+<p class="mt-space-lg font-body-md text-body-md text-on-error-container bg-error-container border-[1.5px] border-error rounded-xl px-3.5 py-2.5">
+            Rejected: Already fully stocked
+          </p>
+</div>
+</article>
+<!-- Card 4: Wool socks x 12 -->
+<article class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md" data-status="closed">
+<div>
+<div class="flex items-start justify-between gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Wool socks x 12</h2>
+<span class="shrink-0 px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant border border-outline-variant font-label-sm text-label-sm">Cancelled</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-1.5">
+<span class="font-body-md text-body-md text-on-surface-variant">Bait-ul-Sukoon</span>
+<span class="px-1.5 py-0.5 rounded bg-surface border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Not verified</span>
+</div>
+<p class="mt-space-lg font-label-md text-label-md text-on-surface">
+            Cancelled by you on 13 Dec
+          </p>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant bg-surface border-[1.5px] border-outline-variant rounded-xl px-3.5 py-2.5">
+            This need was closed. The organization may still confirm your pledge.
+          </p>
+</div>
+</article>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low border-t border-outline-variant flex items-center justify-around px-2 py-1 z-20">
+<a class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label-sm text-label-sm" href="#donate">
+<span class="material-symbols-outlined text-[22px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donate</span>
+</a>
+<a aria-current="page" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 text-primary font-label-sm text-label-sm font-bold" href="#status">
+<span class="material-symbols-outlined text-[22px]" data-icon="checklist">checklist</span>
+<span>Status</span>
+</a>
+<a class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label-sm text-label-sm" href="#profile">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('#pledge-grid article');
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+
+          chips.forEach(c => {
+            c.setAttribute('aria-selected', 'false');
+            c.classList.remove('bg-surface-variant', 'border-on-surface', 'text-on-surface', 'font-bold');
+            c.classList.add('bg-surface', 'border-outline-variant', 'text-on-surface-variant');
+          });
+
+          chip.setAttribute('aria-selected', 'true');
+          chip.classList.remove('bg-surface', 'border-outline-variant', 'text-on-surface-variant');
+          chip.classList.add('bg-surface-variant', 'border-on-surface', 'text-on-surface', 'font-bold');
+
+          cards.forEach(card => {
+            const status = card.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body></html>

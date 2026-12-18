@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New or edit need — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .saffron-hatch {
+      background-color: #fbbb50;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #fbbb50,
+        #fbbb50 4px,
+        #906200 4px,
+        #906200 5.5px
+      );
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col md:flex-row">
+<!-- Left Rail Navigation (Desktop) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 border-r border-outline-variant bg-surface-container-low sticky top-0">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-sm px-space-sm pt-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest border-[1.5px] border-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md text-primary leading-tight">Donation Needs Board</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Organization Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-md min-h-[44px] text-primary font-label-lg text-label-lg bg-primary-fixed rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="campaign" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span>Needs</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md min-h-[44px] text-on-surface-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donations</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md min-h-[44px] text-on-surface-variant font-label-lg text-label-lg rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Organization Footer -->
+<div class="border-t border-outline-variant pt-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface">Al-Khidmat Welfare Lahore</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant border-[1.5px] border-outline-variant px-1.5 py-0.5 rounded">Not verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Gulberg III, Lahore</span>
+</div>
+</div>
+</aside>
+<!-- Mobile Top Header -->
+<header class="md:hidden flex items-center justify-between px-space-md py-space-sm bg-surface-container-low border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">Donation Needs Board</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Organization Portal</span>
+</div>
+<a class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md px-3" href="#">
+      Cancel
+    </a>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-space-md sm:px-space-lg lg:px-space-xl py-space-lg">
+<!-- Breadcrumb / Back & Page Title -->
+<div class="mb-space-lg flex flex-col gap-space-sm">
+<a class="inline-flex items-center gap-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md min-h-[44px] w-fit" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+<span>Back to Needs</span>
+</a>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">New or edit need</h1>
+<span class="font-label-md text-label-md text-on-surface-variant">State a need in under two minutes</span>
+</div>
+</div>
+<!-- Two-Column Grid: Form (Left) + Live Preview (Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Form Section -->
+<section class="lg:col-span-7 bg-surface-container-low border-[1.5px] border-outline-variant rounded-xl p-space-md sm:p-space-lg">
+<form class="flex flex-col gap-space-lg" id="needForm" onsubmit="event.preventDefault();">
+<!-- Category Chips -->
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-lg text-label-lg text-on-surface">Category</label>
+<div aria-label="Category" class="flex flex-wrap gap-space-sm" role="radiogroup">
+<button class="category-chip min-h-[44px] px-4 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" data-category="Clothing" type="button">
+                Clothing
+              </button>
+<button aria-checked="true" class="category-chip min-h-[44px] px-4 rounded border-[1.5px] border-on-surface bg-surface-container-highest text-on-surface font-label-lg text-label-lg transition-colors" data-category="Bedding" type="button">
+                Bedding
+              </button>
+<button class="category-chip min-h-[44px] px-4 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" data-category="Food" type="button">
+                Food
+              </button>
+<button class="category-chip min-h-[44px] px-4 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" data-category="Other" type="button">
+                Other
+              </button>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="itemInput">Item</label>
+<input class="w-full min-h-[44px] px-3 py-2 bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface focus:ring-1 focus:ring-on-surface" id="itemInput" type="text" value="Winter blankets"/>
+</div>
+<!-- Quantity & Needed by -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="quantityInput">Quantity</label>
+<input class="w-full min-h-[44px] px-3 py-2 bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface focus:ring-1 focus:ring-on-surface" id="quantityInput" min="1" type="number" value="50"/>
+<!-- Edit mode error note -->
+<p class="font-label-sm text-label-sm text-error flex items-start gap-1 mt-1" id="quantityError">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5" data-icon="info">info</span>
+<span>Quantity cannot go below 15, the amount already received and promised.</span>
+</p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="neededByInput">Needed by</label>
+<input class="w-full min-h-[44px] px-3 py-2 bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface focus:ring-1 focus:ring-on-surface" id="neededByInput" type="text" value="Fri 19 Dec"/>
+</div>
+</div>
+<!-- Minimum condition Chips -->
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-lg text-label-lg text-on-surface">Minimum condition</label>
+<div aria-label="Minimum condition" class="flex flex-wrap gap-space-sm" role="radiogroup">
+<button class="condition-chip min-h-[44px] px-4 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" data-condition="Any" type="button">
+                Any
+              </button>
+<button aria-checked="true" class="condition-chip min-h-[44px] px-4 rounded border-[1.5px] border-on-surface bg-surface-container-highest text-on-surface font-label-lg text-label-lg transition-colors" data-condition="Fair" type="button">
+                Fair
+              </button>
+<button class="condition-chip min-h-[44px] px-4 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" data-condition="Good" type="button">
+                Good
+              </button>
+<button class="condition-chip min-h-[44px] px-4 rounded border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" data-condition="New" type="button">
+                New
+              </button>
+</div>
+</div>
+<!-- Condition rules -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="rulesInput">Condition rules</label>
+<input class="w-full min-h-[44px] px-3 py-2 bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface focus:ring-1 focus:ring-on-surface" id="rulesInput" type="text" value="Clean, used is fine"/>
+</div>
+<!-- Drop-off details -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="dropoffInput">Drop-off details</label>
+<input class="w-full min-h-[44px] px-3 py-2 bg-surface border-[1.5px] border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-on-surface focus:ring-1 focus:ring-on-surface" id="dropoffInput" type="text" value="Gate 2, 10 am to 5 pm"/>
+</div>
+<!-- Form Actions -->
+<div class="pt-space-sm border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-space-sm">
+<button class="min-h-[44px] px-5 rounded-xl border-[1.5px] border-outline text-error bg-surface font-label-lg text-label-lg hover:bg-error-container transition-colors" type="button">
+              Delete need
+            </button>
+<div class="flex items-center gap-space-sm">
+<button class="min-h-[44px] px-5 rounded-xl border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors" type="button">
+                Cancel
+              </button>
+<button class="min-h-[44px] px-6 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors" type="submit">
+                Post need
+              </button>
+</div>
+</div>
+</form>
+</section>
+<!-- Live Preview Section -->
+<aside class="lg:col-span-5 flex flex-col gap-space-sm lg:sticky lg:top-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">How donors will see it</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live preview</span>
+</div>
+<!-- Need Card Preview -->
+<article class="bg-surface-container-highest border-[1.5px] border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md">
+<!-- Top Meta: Category & Needed by -->
+<div class="flex items-center justify-between gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface border-[1.5px] border-outline-variant bg-surface px-2 py-0.5 rounded" id="previewCategory">
+              Bedding
+            </span>
+<span class="font-label-md text-label-md text-on-surface-variant">
+              Needed by <strong class="text-on-surface" id="previewNeededBy">Fri 19 Dec</strong>
+</span>
+</div>
+<!-- Title & Organization -->
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface" id="previewItem">Winter blankets</h3>
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface-variant">Al-Khidmat Welfare Lahore</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant border-[1.5px] border-outline-variant bg-surface px-1.5 py-0.5 rounded">Not verified</span>
+</div>
+</div>
+<!-- The Ledger: 3 labeled number columns above segmented bar -->
+<div class="bg-surface border-[1.5px] border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="grid grid-cols-3 gap-space-sm text-left">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Received</span>
+<span class="font-stat-number text-stat-number text-secondary" id="previewReceived">10</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Promised</span>
+<span class="font-stat-number text-stat-number text-tertiary" id="previewPromised">5</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Still needed</span>
+<span class="font-stat-number text-stat-number text-on-surface" id="previewRemaining">35</span>
+</div>
+</div>
+<!-- Segmented Progress Bar -->
+<div aria-label="Donation progress: 10 received, 5 promised, 35 still needed" class="w-full h-3 flex rounded overflow-hidden border-[1.5px] border-outline-variant bg-surface-container-highest" role="img">
+<div class="bg-secondary h-full" id="barReceived" style="width: 20%;"></div>
+<div class="saffron-hatch h-full border-l border-outline-variant" id="barPromised" style="width: 10%;"></div>
+<div class="bg-surface-container-highest h-full border-l border-outline-variant" id="barRemaining" style="width: 70%;"></div>
+</div>
+</div>
+<!-- Condition & Drop-off Details -->
+<div class="flex flex-col gap-space-xs text-body-md font-body-md text-on-surface-variant">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<span>
+<strong class="text-on-surface" id="previewCondition">Fair</strong> minimum · <span id="previewRules">Clean, used is fine</span>
+</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" data-icon="location_on">location_on</span>
+<span id="previewDropoff">Gate 2, 10 am to 5 pm</span>
+</div>
+</div>
+<!-- Donor Action Preview (Visual only) -->
+<div class="pt-space-xs">
+<div class="w-full min-h-[44px] rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center opacity-90">
+              Pledge items
+            </div>
+</div>
+</article>
+</aside>
+</div>
+</main>
+<script>
+    (function () {
+      const received = 10;
+      const promised = 5;
+      const minTotal = received + promised;
+
+      const itemInput = document.getElementById('itemInput');
+      const quantityInput = document.getElementById('quantityInput');
+      const neededByInput = document.getElementById('neededByInput');
+      const rulesInput = document.getElementById('rulesInput');
+      const dropoffInput = document.getElementById('dropoffInput');
+
+      const previewCategory = document.getElementById('previewCategory');
+      const previewItem = document.getElementById('previewItem');
+      const previewNeededBy = document.getElementById('previewNeededBy');
+      const previewCondition = document.getElementById('previewCondition');
+      const previewRules = document.getElementById('previewRules');
+      const previewDropoff = document.getElementById('previewDropoff');
+      const previewRemaining = document.getElementById('previewRemaining');
+
+      const barReceived = document.getElementById('barReceived');
+      const barPromised = document.getElementById('barPromised');
+      const barRemaining = document.getElementById('barRemaining');
+
+      function updateLedger() {
+        const qty = Math.max(minTotal, parseInt(quantityInput.value, 10) || minTotal);
+        const remaining = qty - minTotal;
+        previewRemaining.textContent = remaining;
+
+        const recPct = (received / qty) * 100;
+        const promPct = (promised / qty) * 100;
+        const remPct = (remaining / qty) * 100;
+
+        barReceived.style.width = recPct + '%';
+        barPromised.style.width = promPct + '%';
+        barRemaining.style.width = remPct + '%';
+      }
+
+      itemInput.addEventListener('input', () => {
+        previewItem.textContent = itemInput.value.trim() || 'Untitled item';
+      });
+      neededByInput.addEventListener('input', () => {
+        previewNeededBy.textContent = neededByInput.value.trim() || '—';
+      });
+      rulesInput.addEventListener('input', () => {
+        previewRules.textContent = rulesInput.value.trim() || 'No special rules';
+      });
+      dropoffInput.addEventListener('input', () => {
+        previewDropoff.textContent = dropoffInput.value.trim() || '—';
+      });
+      quantityInput.addEventListener('input', updateLedger);
+
+      function setupChipGroup(selector, onSelect) {
+        const chips = document.querySelectorAll(selector);
+        chips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            chips.forEach(c => {
+              c.classList.remove('border-on-surface', 'bg-surface-container-highest', 'font-label-lg', 'text-label-lg');
+              c.classList.add('border-outline-variant', 'bg-surface', 'font-label-md', 'text-label-md');
+              c.setAttribute('aria-checked', 'false');
+            });
+            chip.classList.remove('border-outline-variant', 'bg-surface', 'font-label-md', 'text-label-md');
+            chip.classList.add('border-on-surface', 'bg-surface-container-highest', 'font-label-lg', 'text-label-lg');
+            chip.setAttribute('aria-checked', 'true');
+            onSelect(chip);
+          });
+        });
+      }
+
+      setupChipGroup('.category-chip', chip => {
+        previewCategory.textContent = chip.dataset.category;
+      });
+
+      setupChipGroup('.condition-chip', chip => {
+        previewCondition.textContent = chip.dataset.condition;
+      });
+
+      updateLedger();
+    })();
+  </script>
+</body></html>

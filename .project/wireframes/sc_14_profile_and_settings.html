@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile and settings — Donation Needs Board</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1d1c16",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e7e2d8",
+            "surface-dim": "#dedad0",
+            "surface-container-low": "#f8f3e9",
+            "tertiary": "#714c00",
+            "surface-container-high": "#ece8de",
+            "on-tertiary-container": "#ffeacf",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface": "#fef9ef",
+            "error-container": "#ffdad6",
+            "secondary": "#396759",
+            "secondary-container": "#b9ead9",
+            "tertiary-fixed": "#ffddaf",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002019",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-secondary-container": "#3d6b5e",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb50",
+            "outline-variant": "#dfc0b9",
+            "on-background": "#1d1c16",
+            "primary-container": "#b8452b",
+            "on-secondary-fixed-variant": "#204f42",
+            "on-surface-variant": "#58423d",
+            "surface-tint": "#a73920",
+            "on-primary-container": "#ffe8e2",
+            "surface-bright": "#fef9ef",
+            "inverse-primary": "#ffb4a3",
+            "surface-variant": "#e7e2d8",
+            "primary-fixed": "#ffdad2",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#a0d1c0",
+            "tertiary-container": "#906200",
+            "surface-container": "#f2ede3",
+            "on-primary-fixed": "#3d0600",
+            "on-primary-fixed-variant": "#86220a",
+            "secondary-fixed": "#bceddc",
+            "inverse-on-surface": "#f5f0e6",
+            "primary": "#972d16",
+            "on-tertiary-fixed": "#281800",
+            "background": "#fef9ef",
+            "inverse-surface": "#32302a",
+            "on-primary": "#ffffff",
+            "outline": "#8b716b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg-mobile": ["Fraunces"],
+            "headline-md": ["Fraunces"],
+            "display-lg": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "stat-number": ["Fraunces"],
+            "body-lg": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "headline-lg": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "stat-number": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Desktop Left Rail Navigation (SideNavBar) -->
+<aside aria-label="Primary navigation" class="hidden md:flex flex-col justify-between h-screen w-64 p-space-md shrink-0 sticky top-0 left-0 rounded-none border-r border-outline-variant bg-surface-container-low shadow-none">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="pt-space-xs px-space-xs">
+<a class="block font-headline-md text-headline-md text-on-surface" href="#">Donation Needs Board</a>
+<p class="font-label-md text-label-md text-on-surface-variant mt-space-xs">Pakistan Community</p>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-space-xs">
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donate</span>
+</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg pl-3.5 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span>Status</span>
+</a>
+<a aria-current="page" class="text-primary font-label-lg text-label-lg border-l-2 border-primary pl-3 min-h-[44px] flex items-center gap-3 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Rail Action -->
+<div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-md">
+<a class="w-full min-h-[44px] px-space-md flex items-center justify-center rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" href="#">
+        Post Need
+      </a>
+<div class="flex items-center gap-3 px-space-xs">
+<div aria-label="Community organizer avatar" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface font-label-md text-label-md shrink-0">
+          AK
+        </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Amna Khan</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Karachi</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mobile Top Header -->
+<header class="md:hidden bg-surface border-b border-outline-variant px-space-md min-h-[64px] flex items-center justify-between sticky top-0 z-20">
+<span class="font-headline-md text-headline-md text-on-surface">Donation Needs Board</span>
+<a class="min-h-[44px] px-space-md flex items-center justify-center rounded-lg border-[1.5px] border-outline-variant bg-surface-container-low text-on-surface font-label-md text-label-md" href="#">
+      Post Need
+    </a>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-space-md md:px-space-xl py-space-lg md:py-space-xl pb-24 md:pb-space-xl">
+<!-- Page Heading -->
+<div class="mb-space-lg md:mb-space-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Profile and settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+        Manage your contact details and review community guidelines.
+      </p>
+</div>
+<!-- Confirmation Banner (hidden by default) -->
+<div aria-live="polite" class="hidden mb-space-lg p-space-md rounded-lg bg-secondary-container border-[1.5px] border-secondary text-on-secondary-fixed flex items-center justify-between gap-space-md" id="save-banner" role="status">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-label-md text-label-md">Your contact details have been saved.</span>
+</div>
+<button aria-label="Dismiss notification" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-on-secondary-fixed hover:opacity-75" onclick="document.getElementById('save-banner').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Bento / Editorial Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column (7 cols): Identity & Contact Form -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Section 1: Your name and city -->
+<section aria-labelledby="section-identity" class="bg-surface-container border-[1.5px] border-outline-variant rounded-lg p-space-lg">
+<div class="flex items-start justify-between gap-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-identity">Your name and city</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Shown to organizations when you pledge an item.</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-surface border-[1.5px] border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+              Donor
+            </span>
+</div>
+<dl class="mt-space-md pt-space-md border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<dt class="font-label-sm text-label-sm text-on-surface-variant">Full name</dt>
+<dd class="font-body-lg text-body-lg text-on-surface mt-space-xs">Amna Khan</dd>
+</div>
+<div>
+<dt class="font-label-sm text-label-sm text-on-surface-variant">City</dt>
+<dd class="font-body-lg text-body-lg text-on-surface mt-space-xs">Karachi</dd>
+</div>
+</dl>
+</section>
+<!-- Section 2: Phone and address -->
+<section aria-labelledby="section-contact" class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg p-space-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-contact">Phone and address</h2>
+<form class="mt-space-md flex flex-col gap-space-md" id="contact-form" onsubmit="handleSave(event)">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="phone">
+                Phone number
+              </label>
+<input class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface border-[1.5px] border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-0 focus:border-on-surface" id="phone" name="phone" required="" type="tel" value="0300 1234567"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="address">
+                Neighborhood and address
+              </label>
+<input class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface border-[1.5px] border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:ring-0 focus:border-on-surface" id="address" name="address" required="" type="text" value="Gulshan-e-Iqbal, Karachi"/>
+</div>
+<!-- Privacy Note -->
+<div class="p-space-md rounded-lg bg-surface border-[1.5px] border-outline-variant flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant shrink-0 mt-0.5" data-icon="lock">lock</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Only an organization you pledge to can see these, and only while the pledge is open.
+              </p>
+</div>
+<!-- Primary Action (Exactly one Kiln button on screen) -->
+<div class="pt-space-xs">
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150 cursor-pointer" type="submit">
+                Save changes
+              </button>
+</div>
+</form>
+</section>
+</div>
+<!-- Right Column (5 cols): Notices & Account Deletion -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Section 3: Links (Privacy notice & Food safety notice) -->
+<section aria-labelledby="section-notices" class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg p-space-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-notices">Community notices</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+            Rules and standards for safe, respectful giving.
+          </p>
+<div class="mt-space-md flex flex-col divide-y divide-outline-variant border-t border-b border-outline-variant">
+<a class="min-h-[44px] py-3 flex items-center justify-between gap-space-sm text-on-surface hover:bg-surface-container px-space-xs -mx-space-xs rounded transition-colors duration-150" href="#">
+<span class="font-label-lg text-label-lg">Privacy notice</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="min-h-[44px] py-3 flex items-center justify-between gap-space-sm text-on-surface hover:bg-surface-container px-space-xs -mx-space-xs rounded transition-colors duration-150" href="#">
+<span class="font-label-lg text-label-lg">Food safety notice</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- Section 4: Outlined destructive button -->
+<section aria-labelledby="section-account" class="bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg p-space-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="section-account">Account</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+            Permanently remove your profile and any open pledges.
+          </p>
+<div class="mt-space-md">
+<button class="min-h-[44px] px-space-md rounded-lg border-[1.5px] border-error bg-transparent text-error font-label-lg text-label-lg hover:bg-error-container transition-colors duration-150 cursor-pointer" onclick="openDeleteModal()" type="button">
+              Delete my account
+            </button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low border-t border-outline-variant flex justify-around items-center min-h-[56px] z-20">
+<a class="flex flex-col items-center justify-center min-h-[44px] min-w-[64px] text-on-surface-variant font-label-sm text-label-sm gap-0.5" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span>Donate</span>
+</a>
+<a class="flex flex-col items-center justify-center min-h-[44px] min-w-[64px] text-on-surface-variant font-label-sm text-label-sm gap-0.5" href="#">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+<span>Status</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] min-w-[64px] text-primary font-label-sm text-label-sm gap-0.5" href="#">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<!-- Delete Account Confirmation Modal -->
+<div aria-labelledby="modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-space-md" id="delete-modal" role="dialog">
+<div class="bg-surface border-[1.5px] border-outline-variant rounded-lg max-w-md w-full p-space-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface" id="modal-title">Delete your account?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-sm">
+        This will permanently remove your profile, phone number, and address. Any open pledges will be cancelled.
+      </p>
+<div class="mt-space-lg flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm">
+<button class="min-h-[44px] px-space-md rounded-lg border-[1.5px] border-outline-variant bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150" onclick="closeDeleteModal()" type="button">
+          Keep account
+        </button>
+<button class="min-h-[44px] px-space-md rounded-lg border-[1.5px] border-error bg-transparent text-error font-label-lg text-label-lg hover:bg-error-container transition-colors duration-150" onclick="closeDeleteModal()" type="button">
+          Delete my account
+        </button>
+</div>
+</div>
+</div>
+<script>
+    function handleSave(event) {
+      event.preventDefault();
+      const banner = document.getElementById('save-banner');
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function openDeleteModal() {
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+  </script>
+</body></html>
